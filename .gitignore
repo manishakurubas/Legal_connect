@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+.venv/
+
+# Django
+*.log
+db.sqlite3
+media/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# ML generated files
+*.joblib
+
+# IDE and system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.db
+*.sqlite3

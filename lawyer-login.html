@@ -1,0 +1,358 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lawyer Portal | Legal Connect</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">⚖ Legal Connect</div>
+        <a href="index.html" class="nav-button">← Back to Home</a>
+    </header>
+
+    <main class="auth-page">
+        <section class="auth-card lawyer-card">
+
+            <div class="auth-symbol">⚖</div>
+            <p class="tagline">LAWYER PORTAL</p>
+
+            <h1 id="authTitle">Welcome Back!</h1>
+            <p id="authDescription">
+                Access your professional dashboard.
+            </p>
+
+            <div class="auth-tabs">
+                <button type="button" class="active" id="loginTab"
+                    onclick="showLogin()">Login</button>
+
+                <button type="button" id="registerTab"
+                    onclick="showRegister()">Register as Lawyer</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm">
+
+                <label>Email Address</label>
+                <input type="email" id="loginEmail"
+                    placeholder="Enter registered email" required>
+
+                <label>Password</label>
+                <input type="password" id="loginPassword"
+                    placeholder="Enter password" required>
+
+                <button type="submit" class="auth-submit">
+                    Login to Lawyer Portal →
+                </button>
+            </form>
+
+            <!-- LAWYER REGISTRATION FORM -->
+            <form id="registerForm" hidden>
+
+                <label>Full Name</label>
+                <input type="text" id="fullName"
+                    placeholder="Enter your full name" required>
+
+                <label>Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
+
+                <label>Phone Number</label>
+                <input type="tel" id="phone"
+                    placeholder="Enter phone number" required>
+
+                <label>Gender</label>
+                <select id="gender" required>
+                    <option value="">Select gender</option>
+                    <option value="MALE">Male</option>
+                    <option value="FEMALE">Female</option>
+                    <option value="OTHER">Prefer not to say</option>
+                </select>
+
+                <label>Password</label>
+                <input type="password" id="password"
+                    placeholder="Create password (minimum 8 characters)"
+                    minlength="8" required>
+
+                <label>Bar Council Enrolment Number</label>
+                <input type="text" id="barCouncilNumber"
+                    placeholder="Enter enrolment number" required>
+
+                <label>State Bar Council</label>
+                <input type="text" id="stateBarCouncil"
+                    placeholder="e.g. Karnataka State Bar Council" required>
+
+                <label>Highest Legal Qualification</label>
+                <select id="qualifications" required>
+                    <option value="">Select qualification</option>
+                    <option value="LLB">LLB</option>
+                    <option value="LLM">LLM</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Area of Specialization</label>
+                <select id="specialization" required>
+                    <option value="">Select specialization</option>
+                    <option value="Family Law">Family Law</option>
+                    <option value="Property Law">Property Law</option>
+                    <option value="Consumer Law">Consumer Law</option>
+                    <option value="Employment / Labour Law">Employment / Labour Law</option>
+                    <option value="Cybercrime Law">Cybercrime Law</option>
+                    <option value="Criminal Law">Criminal Law</option>
+                </select>
+
+                <label>Years of Experience</label>
+                <input type="number" id="experience" min="0"
+                    placeholder="Enter experience" required>
+
+                <label>Languages Known</label>
+                <input type="text" id="languages"
+                    placeholder="e.g. English, Kannada, Hindi" required>
+
+                <label>Consultation Fee (₹)</label>
+                <input type="number" id="consultationFee"
+                    min="0" step="0.01"
+                    placeholder="Enter fee" required>
+
+                <label>Location</label>
+                <input type="text" id="location"
+                    placeholder="City / District" required>
+
+                <label>Upload Qualification / Enrolment Documents</label>
+                <input type="file" id="documents"
+                    accept=".pdf,.jpg,.jpeg,.png">
+
+                <small>
+                    Document upload will be enabled after backend
+                    document-storage integration.
+                </small>
+
+                <button type="submit" class="auth-submit"
+                    id="registerButton">
+                    Submit for Verification →
+                </button>
+
+            </form>
+
+            <p class="auth-note">
+                Lawyer profiles become visible after administrator verification.
+            </p>
+
+            <p class="auth-message" id="authMessage"></p>
+
+        </section>
+    </main>
+
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+        const authMessage = document.getElementById("authMessage");
+
+        function showLogin() {
+
+            loginForm.hidden = false;
+            registerForm.hidden = true;
+
+            document.getElementById("authTitle").textContent =
+                "Welcome Back!";
+
+            document.getElementById("authDescription").textContent =
+                "Access your professional dashboard.";
+
+            document.getElementById("loginTab").classList.add("active");
+            document.getElementById("registerTab").classList.remove("active");
+
+            authMessage.textContent = "";
+        }
+
+        function showRegister() {
+
+            loginForm.hidden = true;
+            registerForm.hidden = false;
+
+            document.getElementById("authTitle").textContent =
+                "Join Legal Connect";
+
+            document.getElementById("authDescription").textContent =
+                "Create your professional lawyer profile.";
+
+            document.getElementById("registerTab").classList.add("active");
+            document.getElementById("loginTab").classList.remove("active");
+
+            authMessage.textContent = "";
+        }
+
+        // LAWYER REGISTRATION API CONNECTION
+
+        registerForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const registerButton =
+                document.getElementById("registerButton");
+
+            const data = {
+
+                full_name: document.getElementById("fullName").value.trim(),
+
+                email: document.getElementById("email").value.trim(),
+
+                phone: document.getElementById("phone").value.trim(),
+
+                gender: document.getElementById("gender").value,
+
+                password: document.getElementById("password").value,
+
+                bar_council_number:
+                    document.getElementById("barCouncilNumber").value.trim(),
+
+                state_bar_council:
+                    document.getElementById("stateBarCouncil").value.trim(),
+
+                qualifications:
+                    document.getElementById("qualifications").value,
+
+                experience:
+                    Number(document.getElementById("experience").value),
+
+                specialization:
+                    document.getElementById("specialization").value,
+
+                location:
+                    document.getElementById("location").value.trim(),
+
+                consultation_fee:
+                    document.getElementById("consultationFee").value,
+
+                languages:
+                    document.getElementById("languages").value.trim()
+            };
+
+            registerButton.disabled = true;
+            registerButton.textContent = "Submitting...";
+
+            authMessage.textContent = "Connecting to Legal Connect server...";
+
+            try {
+
+                const response = await fetch(
+                    "http://127.0.0.1:8000/api/register/lawyer/",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify(data)
+                    }
+                );
+
+                const result = await response.json();
+
+                if (response.ok) {
+
+                    authMessage.textContent =
+                        "Registration successful! Your lawyer account has been created. Verification is pending. You can now log in.";
+
+                    registerForm.reset();
+
+                } else {
+
+                    const errors = Object.entries(result)
+                        .map(([field, messages]) => {
+                            return field + ": " +
+                                (Array.isArray(messages)
+                                    ? messages.join(", ")
+                                    : messages);
+                        })
+                        .join(" | ");
+
+                    authMessage.textContent =
+                        "Registration failed: " + errors;
+                }
+
+            } catch (error) {
+
+                authMessage.textContent =
+                    "Unable to connect to the server. Make sure Django is running on port 8000.";
+
+                console.error("Registration error:", error);
+
+            } finally {
+
+                registerButton.disabled = false;
+                registerButton.textContent =
+                    "Submit for Verification →";
+            }
+
+        });
+
+        // LAWYER LOGIN API CONNECTION
+
+        loginForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
+
+            authMessage.textContent = "Logging in...";
+
+            try {
+
+                const response = await fetch(
+                    "http://127.0.0.1:8000/api/login/lawyer/",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            email: email,
+                            password: password
+                        })
+                    }
+                );
+
+                const result = await response.json();
+
+                if (response.ok) {
+
+                    sessionStorage.setItem("lawyerToken", result.token);
+                    sessionStorage.setItem("lawyerUserId", result.user_id);
+                    sessionStorage.setItem("lawyerEmail", result.email);
+                    sessionStorage.setItem("lawyerVerificationStatus", result.verification_status);
+
+                    authMessage.textContent =
+                        "Login successful! Opening your dashboard...";
+
+                    window.location.href = "lawyer-dashboard.html";
+
+                } else {
+
+                    authMessage.textContent =
+                        result.error || "Login failed. Please check your credentials.";
+
+                }
+
+            } catch (error) {
+
+                authMessage.textContent =
+                    "Unable to connect. Please make sure Django is running.";
+
+                console.error("Lawyer login error:", error);
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

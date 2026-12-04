@@ -1,0 +1,302 @@
+
+text	category
+I paid for a product online but the seller never delivered it.	Consumer_Issue
+The shop refused to replace a defective product under its stated warranty.	Consumer_Issue
+I was charged twice for the same online purchase.	Consumer_Issue
+The service provider took payment but did not provide the promised service.	Consumer_Issue
+The product I received was different from the description in the advertisement.	Consumer_Issue
+A company is refusing to refund my cancelled order.	Consumer_Issue
+I received a damaged item and the seller is not responding.	Consumer_Issue
+The bill contains charges that I did not agree to.	Consumer_Issue
+An online platform is not resolving my complaint about a purchase.	Consumer_Issue
+The seller advertised a product with misleading information.	Consumer_Issue
+I bought a phone that stopped working shortly after purchase.	Consumer_Issue
+The company is not honoring the service terms I paid for.	Consumer_Issue
+I was charged for a subscription after cancelling it.	Consumer_Issue
+The seller refuses to provide a receipt for my purchase.	Consumer_Issue
+The product warranty was denied without a clear explanation.	Consumer_Issue
+I ordered a laptop online, but the package contained a different model.	Consumer_Issue
+The retailer refuses to repair an appliance that is still covered by warranty.	Consumer_Issue
+I paid an advance for a service that the provider later cancelled.	Consumer_Issue
+A travel company has refused to refund a booking after cancelling the trip.	Consumer_Issue
+The bank charged me a fee that was not disclosed when I opened the account.	Consumer_Issue
+A mobile network provider continues billing me after I closed the connection.	Consumer_Issue
+The coaching centre will not return fees despite cancelling the course before it began.	Consumer_Issue
+A seller supplied counterfeit goods while advertising them as genuine.	Consumer_Issue
+The repair shop damaged my device further and refuses to take responsibility.	Consumer_Issue
+The packaged food I purchased was expired when it was delivered.	Consumer_Issue
+The company has not replaced a product despite approving my warranty claim.	Consumer_Issue
+I paid for a home service, but the technician never arrived.	Consumer_Issue
+The online marketplace closed my complaint without resolving the issue.	Consumer_Issue
+A seller refuses to refund money for an item returned within the stated return period.	Consumer_Issue
+The advertised discount was not applied to my final bill.	Consumer_Issue
+The delivery company marked my order delivered even though I never received it.	Consumer_Issue
+My internet provider repeatedly charges more than the plan price.	Consumer_Issue
+The gym refuses to refund the unused portion of my membership.	Consumer_Issue
+A product description promised features that the item does not have.	Consumer_Issue
+The dealer concealed important defects before selling me a used vehicle.	Consumer_Issue
+The company renewed my paid membership without obtaining my approval.	Consumer_Issue
+I was charged for a product that I had already returned.	Consumer_Issue
+The service centre refuses to provide a written estimate or invoice.	Consumer_Issue
+A builder collected payment for an amenity that was never provided.	Consumer_Issue
+The seller is refusing to honour a price guarantee shown in its advertisement.	Consumer_Issue
+My insurance company rejected a claim without giving a proper explanation.	Consumer_Issue
+The courier lost my parcel and the company refuses to compensate me.	Consumer_Issue
+A restaurant added charges to the bill that were not disclosed beforehand.	Consumer_Issue
+The product stopped working within days and the seller will not respond.	Consumer_Issue
+The online store deducted money but cancelled the order without refunding me.	Consumer_Issue
+The company is not responding to my complaint about a faulty service.	Consumer_Issue
+A dealer refuses to transfer the warranty after selling me the product.	Consumer_Issue
+The advertised quantity was less than the quantity actually supplied.	Consumer_Issue
+I was misled about the total cost of a subscription before purchase.	Consumer_Issue
+The service provider failed to complete the work despite receiving full payment.	Consumer_Issue
+The retailer refuses to issue a bill for an expensive purchase.	Consumer_Issue
+My prepaid service balance disappeared and the provider will not investigate.	Consumer_Issue
+The company changed the terms of a paid service without informing customers.	Consumer_Issue
+I received a damaged parcel and the seller rejected my return request.	Consumer_Issue
+The repair service kept my appliance for weeks without completing the repair.	Consumer_Issue
+The seller promised installation but has not arranged it after delivery.	Consumer_Issue
+A financial service charged hidden processing fees that were not disclosed.	Consumer_Issue
+The company refuses to cancel an unwanted service and stop future billing.	Consumer_Issue
+The product packaging stated one quantity but contained fewer items.	Consumer_Issue
+The merchant refuses to honour the refund policy displayed at the time of purchase.	Consumer_Issue
+Someone created a fake social media account using my name.	Cybercrime
+I received a suspicious link asking for my bank details.	Cybercrime
+Money was taken from my account after an online scam.	Cybercrime
+Someone is threatening to publish my private information online.	Cybercrime
+My social media account was accessed without my permission.	Cybercrime
+A person is impersonating me through messages on the internet.	Cybercrime
+I was tricked into sharing an OTP with a caller.	Cybercrime
+Someone is sending threatening messages from an anonymous account.	Cybercrime
+I received a fake job offer and lost money through an online payment.	Cybercrime
+A fraudulent website collected my personal information.	Cybercrime
+Someone is using my photographs without permission in a fake profile.	Cybercrime
+I suspect that my email account has been hacked.	Cybercrime
+I was deceived by a fake investment scheme on the internet.	Cybercrime
+A person is sending repeated abusive messages online.	Cybercrime
+Someone used my identity to create an account without my consent.	Cybercrime
+Someone sent me a link that copied my bank login page to steal my password.	Cybercrime
+A stranger took control of my messaging account and contacted my friends for money.	Cybercrime
+I lost money after responding to a fake customer-care number found online.	Cybercrime
+Someone is blackmailing me with private photographs through social media.	Cybercrime
+My personal details were posted online without my permission.	Cybercrime
+A fake account is using my name to ask people for payments.	Cybercrime
+I received a call claiming to be from the police and demanding money online.	Cybercrime
+Someone accessed my online banking account without my consent.	Cybercrime
+A person is threatening me through repeated messages on a social platform.	Cybercrime
+I paid a registration fee for an online job that turned out to be fake.	Cybercrime
+A scammer persuaded me to install an application and then accessed my phone.	Cybercrime
+My social media account was locked after an unknown person changed its password.	Cybercrime
+Someone is circulating edited images of me on the internet to harass me.	Cybercrime
+I received an email attachment that appeared designed to steal my information.	Cybercrime
+A fake online store collected payment and then blocked my account.	Cybercrime
+Someone used my phone number to register an account without asking me.	Cybercrime
+I was tricked into scanning a QR code and money was withdrawn from my account.	Cybercrime
+A person is threatening to leak my chats unless I transfer money.	Cybercrime
+My identity documents were used to open an online account without my knowledge.	Cybercrime
+I received repeated fraudulent messages asking me to verify my bank account.	Cybercrime
+An unknown person is accessing my webcam without my permission.	Cybercrime
+My account was used to send spam messages after it was compromised.	Cybercrime
+A fake social media profile is spreading false information about me.	Cybercrime
+I was deceived by someone pretending to be a relative in an online emergency.	Cybercrime
+A caller asked me to share a one-time password and then made an unauthorized payment.	Cybercrime
+Someone is using my photographs to create misleading profiles on dating platforms.	Cybercrime
+I received a fraudulent payment screenshot and handed over goods without receiving money.	Cybercrime
+A scammer took control of my email and changed the recovery details.	Cybercrime
+An unknown person is threatening to harm my reputation through online posts.	Cybercrime
+I paid money through a fake investment application and cannot withdraw it.	Cybercrime
+Someone is sending messages pretending to represent my bank.	Cybercrime
+A website collected my card details and unauthorized transactions followed.	Cybercrime
+My private conversation was shared publicly without my consent.	Cybercrime
+A stranger created a group using my name to spread abusive content.	Cybercrime
+I received a fake electricity bill message with a malicious payment link.	Cybercrime
+Someone impersonated a government official and demanded an online payment.	Cybercrime
+My gaming account was stolen after I shared a verification code.	Cybercrime
+A person is repeatedly contacting me online after I asked them to stop.	Cybercrime
+I was cheated through a fake online rental listing and lost the deposit.	Cybercrime
+An unknown person changed the recovery email on my social media account.	Cybercrime
+I received a message claiming my SIM card would be blocked unless I clicked a link.	Cybercrime
+Someone is threatening to publish my personal data unless I pay them.	Cybercrime
+A fraudulent website copied a legitimate company's branding to collect payments.	Cybercrime
+My digital wallet was accessed and transactions were made without authorization.	Cybercrime
+Someone is using my email address to send deceptive messages to others.	Cybercrime
+My employer has not paid my salary for two months.	Employment_Issue
+I was dismissed from my job without receiving a clear reason.	Employment_Issue
+My company is refusing to provide my experience certificate.	Employment_Issue
+My employer is not paying the overtime amount promised.	Employment_Issue
+I am facing workplace harassment from a colleague.	Employment_Issue
+The company changed my employment terms without informing me.	Employment_Issue
+My employer is withholding my final settlement.	Employment_Issue
+I was not given the leave benefits mentioned in my employment contract.	Employment_Issue
+My manager is forcing me to work beyond agreed hours without compensation.	Employment_Issue
+The company terminated my contract before its agreed end date.	Employment_Issue
+My employer has not deposited the promised employment benefits.	Employment_Issue
+I was denied a salary payment that was stated in my offer letter.	Employment_Issue
+My workplace is not addressing a formal complaint about harassment.	Employment_Issue
+The company is refusing to issue my relieving letter.	Employment_Issue
+I believe I was treated unfairly during a workplace disciplinary process.	Employment_Issue
+My employer has delayed payment of my salary for several months.	Employment_Issue
+I was terminated without being given an opportunity to explain my side.	Employment_Issue
+My employer refuses to pay the bonus promised in my appointment letter.	Employment_Issue
+I am being pressured to resign instead of receiving a formal termination letter.	Employment_Issue
+My company has withheld my provident fund contributions.	Employment_Issue
+My manager makes insulting remarks about me in front of colleagues.	Employment_Issue
+I was denied maternity-related benefits at my workplace.	Employment_Issue
+My employer changed my work location without following the agreed terms.	Employment_Issue
+The company has not paid wages for the notice period.	Employment_Issue
+I am being asked to work on weekly holidays without the promised compensation.	Employment_Issue
+My employer refuses to provide a copy of my employment contract.	Employment_Issue
+I was demoted without a clear explanation or written communication.	Employment_Issue
+My workplace ignored my complaint about discriminatory treatment.	Employment_Issue
+The employer deducted money from my salary without explaining the reason.	Employment_Issue
+I was not paid for the leave balance due at the time I left the job.	Employment_Issue
+My company is refusing to accept my resignation and issue relieving documents.	Employment_Issue
+I was asked to perform duties that were not part of my agreed role.	Employment_Issue
+My employer has not reimbursed approved work-related expenses.	Employment_Issue
+The company is withholding my incentive despite meeting the stated targets.	Employment_Issue
+I am facing repeated unwanted conduct from my supervisor at work.	Employment_Issue
+My employer has not provided the statutory benefits applicable to my employment.	Employment_Issue
+I was dismissed after raising a complaint about unsafe working conditions.	Employment_Issue
+The company is not following the working hours stated in my contract.	Employment_Issue
+My employer refuses to correct an incorrect date on my service certificate.	Employment_Issue
+I was denied payment for work completed before my contract ended.	Employment_Issue
+My employer is forcing me to sign a resignation letter against my wishes.	Employment_Issue
+The company has not paid the salary arrears it acknowledged in writing.	Employment_Issue
+I was treated unfairly in a promotion process because of personal bias.	Employment_Issue
+My employer refuses to investigate a complaint of workplace bullying.	Employment_Issue
+I was suspended without being informed of the allegations against me.	Employment_Issue
+The company is making unauthorized deductions from my final settlement.	Employment_Issue
+My employer has not deposited the agreed retirement contributions.	Employment_Issue
+I was denied earned leave despite meeting the eligibility requirements.	Employment_Issue
+The employer is refusing to pay commission on sales I completed.	Employment_Issue
+My company changed my job title and responsibilities without discussion.	Employment_Issue
+I received a termination notice that does not follow the contract terms.	Employment_Issue
+My employer has not issued the tax documents needed for salary records.	Employment_Issue
+I am being threatened with dismissal for reporting a safety violation.	Employment_Issue
+The company has not paid the wages of contract workers on time.	Employment_Issue
+My employer refuses to provide written reasons for withholding my salary.	Employment_Issue
+I was not given the notice period or payment required by my agreement.	Employment_Issue
+My workplace is ignoring complaints about inappropriate behaviour by a senior.	Employment_Issue
+The company has delayed my final settlement after my last working day.	Employment_Issue
+My employer is refusing to recognize overtime hours recorded in the attendance system.	Employment_Issue
+My employer has not paid the agreed joining bonus after I completed the required service period.	Employment_Issue
+My neighbor has occupied a portion of my land.	Property_Dispute
+There is a dispute about ownership of a family property.	Property_Dispute
+The landlord refuses to return my rental deposit.	Property_Dispute
+Someone is constructing a building beyond the agreed property boundary.	Property_Dispute
+My tenant has not paid rent for several months.	Property_Dispute
+The property documents contain conflicting ownership details.	Property_Dispute
+My relative is refusing to share inherited property.	Property_Dispute
+A person is claiming ownership of land that I purchased.	Property_Dispute
+The landlord is asking me to leave without following the rental agreement.	Property_Dispute
+There is a disagreement over the boundary between two plots.	Property_Dispute
+The seller has not handed over possession of the property after payment.	Property_Dispute
+My apartment association is disputing ownership of a parking space.	Property_Dispute
+A property sale agreement was not followed by the other party.	Property_Dispute
+Someone is using my land without my permission.	Property_Dispute
+Family members disagree about how inherited land should be divided.	Property_Dispute
+My neighbour has moved the boundary fence onto my land.	Property_Dispute
+The landlord is refusing to repair serious problems despite the rental agreement.	Property_Dispute
+My tenant has damaged the property and refuses to pay for the repairs.	Property_Dispute
+The seller accepted the sale amount but is refusing to register the property.	Property_Dispute
+Two parties are claiming ownership of the same residential plot.	Property_Dispute
+My builder has delayed handing over the flat beyond the agreed date.	Property_Dispute
+The landlord entered my rented home without giving the required notice.	Property_Dispute
+My co-owner is refusing to allow access to jointly owned property.	Property_Dispute
+A person has occupied my vacant plot without permission.	Property_Dispute
+The property tax records show an incorrect owner's name.	Property_Dispute
+My tenant refuses to vacate the premises after the lease ended.	Property_Dispute
+The seller concealed an existing mortgage on the property during the sale.	Property_Dispute
+My apartment has water leakage from a neighbouring unit and the owner refuses to address it.	Property_Dispute
+The builder changed the approved layout without my consent.	Property_Dispute
+My relative is preventing me from accessing jointly inherited land.	Property_Dispute
+The landlord has deducted unreasonable amounts from my security deposit.	Property_Dispute
+A property agent collected an advance but did not arrange the promised transaction.	Property_Dispute
+The sale deed describes a different area from the property shown to me.	Property_Dispute
+My neighbour is blocking the common pathway to my house.	Property_Dispute
+The housing association is refusing to share records about common property.	Property_Dispute
+The builder has not provided the promised parking space in my agreement.	Property_Dispute
+My tenant has sublet the property without my permission.	Property_Dispute
+The land survey shows that the adjoining owner has encroached on my plot.	Property_Dispute
+The seller is refusing to return the advance after breaching the sale agreement.	Property_Dispute
+My co-owner is trying to sell jointly owned land without my agreement.	Property_Dispute
+The developer has not completed promised repairs in my apartment.	Property_Dispute
+My landlord is demanding rent that differs from the signed agreement.	Property_Dispute
+The property registration is delayed because the seller will not provide documents.	Property_Dispute
+Someone has built a wall that blocks access to my property.	Property_Dispute
+My tenant has stopped paying rent and will not respond to notices.	Property_Dispute
+The builder is refusing to hand over property documents after possession.	Property_Dispute
+There is a disagreement about the division of jointly owned land.	Property_Dispute
+My neighbour is using part of my driveway without permission.	Property_Dispute
+The property has an undisclosed legal claim that was not revealed before purchase.	Property_Dispute
+The landlord refuses to issue receipts for rent payments.	Property_Dispute
+The apartment association is imposing charges not authorized by its rules.	Property_Dispute
+My family members disagree about the ownership share in inherited property.	Property_Dispute
+The seller has sold the same property to more than one buyer.	Property_Dispute
+The developer has not returned money after cancelling the allotment.	Property_Dispute
+My tenant refuses to follow the terms of the rental agreement.	Property_Dispute
+The boundary measurements in the official survey do not match the site.	Property_Dispute
+A person is leasing land that they do not appear to own.	Property_Dispute
+The landlord is trying to evict me before the agreed lease period ends.	Property_Dispute
+My co-owner is collecting all rental income from jointly owned property.	Property_Dispute
+My neighbour has installed a gate that prevents me from using the registered access road.	Property_Dispute
+I want to file for divorce because my marriage has broken down.	Family_Issue
+My spouse and I have mutually agreed to seek a divorce.	Family_Issue
+My spouse refuses to agree to a divorce and I need legal guidance.	Family_Issue
+I am considering legal separation from my spouse.	Family_Issue
+My spouse has left the matrimonial home and refuses to discuss our marriage.	Family_Issue
+I need to understand my rights regarding child custody after separation.	Family_Issue
+My former spouse is not allowing me to meet our child.	Family_Issue
+I want to request visitation rights to see my child.	Family_Issue
+My spouse and I disagree about who should have custody of our children.	Family_Issue
+I need to seek maintenance for myself after separation.	Family_Issue
+My spouse has stopped providing financial support for our child.	Family_Issue
+I want to understand whether I can claim alimony during divorce proceedings.	Family_Issue
+My spouse is refusing to comply with a child support arrangement.	Family_Issue
+I am facing physical violence from my spouse at home.	Family_Issue
+My husband threatens and abuses me, and I need legal protection.	Family_Issue
+My wife is subjecting me to repeated threats and harassment at home.	Family_Issue
+My in-laws are harassing me over demands for dowry.	Family_Issue
+My family is pressuring me to give dowry after marriage.	Family_Issue
+I need protection from domestic violence by a family member.	Family_Issue
+My spouse is controlling my money and preventing me from accessing it.	Family_Issue
+I want to know my legal options because my spouse has abandoned me.	Family_Issue
+My marriage registration documents contain incorrect details.	Family_Issue
+I need guidance about the legal validity of my marriage.	Family_Issue
+My family is opposing my inter-caste marriage and threatening me.	Family_Issue
+My parents are refusing to accept my choice of marriage and are holding my documents.	Family_Issue
+I want to legally adopt a child and need to understand the process.	Family_Issue
+My relatives are disputing who should become the guardian of a minor child.	Family_Issue
+I need to obtain legal guardianship for a child in my care.	Family_Issue
+My spouse took our child away and will not disclose where the child is staying.	Family_Issue
+My former partner is refusing to follow the agreed child visitation schedule.	Family_Issue
+I want to change a child custody arrangement because circumstances have changed.	Family_Issue
+My spouse is hiding income to avoid paying maintenance.	Family_Issue
+I need to claim maintenance for my child from the other parent.	Family_Issue
+My spouse has threatened to take away our child if I seek separation.	Family_Issue
+My in-laws have forced me to leave the matrimonial home.	Family_Issue
+I am being harassed by my spouse's family and need legal remedies.	Family_Issue
+My spouse is refusing to return my personal belongings after separation.	Family_Issue
+I need advice about dividing assets during divorce proceedings.	Family_Issue
+My spouse has concealed important financial information during our divorce discussions.	Family_Issue
+My family is pressuring me to stay in an abusive marriage.	Family_Issue
+I want to challenge a family court order about child custody.	Family_Issue
+I need to understand my rights as a parent after my spouse's death.	Family_Issue
+My relatives are disputing the guardianship of my young sibling.	Family_Issue
+My spouse refuses to contribute to our child's education and medical expenses.	Family_Issue
+I want to seek legal help regarding restitution of conjugal rights.	Family_Issue
+My spouse has filed false allegations during our matrimonial dispute.	Family_Issue
+I need legal guidance about the rights of a woman in her matrimonial home.	Family_Issue
+My partner and I disagree about the care and support of our child after separation.	Family_Issue
+I want to understand the process for obtaining a divorce decree.	Family_Issue
+My spouse is refusing to cooperate with proceedings for mutual consent divorce.	Family_Issue
+I am facing threats from family members because I want to choose my partner.	Family_Issue
+My in-laws have taken my jewellery and refuse to return it.	Family_Issue
+I need legal help to recover my belongings from my matrimonial home.	Family_Issue
+My spouse has left me without financial support while our divorce case is pending.	Family_Issue
+I want to request interim maintenance while my family court case is ongoing.	Family_Issue
+My child's other parent is planning to relocate without discussing custody arrangements.	Family_Issue
+I need help enforcing a family court order for maintenance payments.	Family_Issue
+My relatives are interfering with decisions about my child's education and care.	Family_Issue
+I am being threatened with forced marriage by my family.	Family_Issue
+My spouse is refusing to share the child's birth certificate and other important documents.	Family_Issue

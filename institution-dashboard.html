@@ -1,0 +1,936 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institution Dashboard | Legal Connect</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .application-card {
+            background: #fff;
+            border: 1px solid #e3e3e3;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .application-card h3 {
+            margin-top: 0;
+        }
+
+        .application-details {
+            background: #f7f7f7;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .application-status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #fff1d6;
+            color: #805600;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .status-accepted {
+            background: #d9f5e3;
+            color: #176b35;
+        }
+
+        .status-rejected {
+            background: #ffe0e0;
+            color: #a32222;
+        }
+
+        .application-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .accept-button,
+        .reject-button {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .accept-button {
+            background: #176b45;
+            color: white;
+        }
+
+        .reject-button {
+            background: #b83232;
+            color: white;
+        }
+
+        .accept-button:disabled,
+        .reject-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .application-message {
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+
+        .empty-message {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+
+        .job-application-count {
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .job-status {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 12px;
+            background: #e5f2e9;
+            color: #176b35;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="dashboard-header">
+    <div class="logo">⚖ Legal Connect</div>
+    <div class="user-info">
+        <span>Institution Portal</span>
+        <a href="#" onclick="logoutInstitution()">Logout</a>
+    </div>
+</header>
+
+<div class="institution-layout">
+
+    <aside class="institution-sidebar">
+        <h3>INSTITUTION WORKSPACE</h3>
+
+        <button onclick="showInstitutionSection('overview')">Overview</button>
+
+        <button onclick="showInstitutionSection('organization')">
+            Organization Profile
+        </button>
+
+        <button onclick="showInstitutionSection('post-job')">
+            Post Hiring Requirement
+        </button>
+
+        <button onclick="showInstitutionSection('manage-jobs')">
+            Manage Requirements
+        </button>
+
+        <button onclick="showInstitutionSection('applications')">
+            Lawyer Applications
+        </button>
+    </aside>
+
+    <main class="institution-main">
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="institution-section">
+
+            <p class="tagline">INSTITUTION PORTAL</p>
+
+            <h1 id="welcomeHeading">Welcome to Your Workspace</h1>
+
+            <p class="dashboard-subtitle">
+                Find suitable legal professionals for your organization's needs.
+            </p>
+
+            <div class="institution-stats">
+
+                <div class="institution-stat">
+                    <h2 id="totalJobs">00</h2>
+                    <p>Requirements Posted</p>
+                </div>
+
+                <div class="institution-stat">
+                    <h2 id="totalApplications">00</h2>
+                    <p>Lawyer Applications</p>
+                </div>
+
+                <div class="institution-stat">
+                    <h2 id="shortlistedLawyers">00</h2>
+                    <p>Shortlisted Lawyers</p>
+                </div>
+
+            </div>
+
+            <div class="institution-panel">
+                <h2>Start Hiring</h2>
+
+                <p>
+                    Post your legal hiring requirements and connect with lawyers
+                    based on specialization, experience and location.
+                </p>
+
+                <button
+                    class="institution-action"
+                    onclick="showInstitutionSection('post-job')">
+                    Post a Requirement →
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- ORGANIZATION PROFILE -->
+        <section id="organization" class="institution-section" hidden>
+
+            <p class="tagline">ORGANIZATION DETAILS</p>
+
+            <h1>Organization Profile</h1>
+
+            <div class="institution-panel">
+
+                <h2>Your Organization</h2>
+
+                <p id="profileLoading">
+                    Loading your registered organization details...
+                </p>
+
+                <div id="organizationDetails" hidden>
+
+                    <p><strong>Organization Name:</strong>
+                        <span id="organizationName"></span>
+                    </p>
+
+                    <p><strong>Organization Type:</strong>
+                        <span id="organizationType"></span>
+                    </p>
+
+                    <p><strong>Contact Person:</strong>
+                        <span id="contactPerson"></span>
+                    </p>
+
+                    <p><strong>Email:</strong>
+                        <span id="organizationEmail"></span>
+                    </p>
+
+                    <p><strong>Phone:</strong>
+                        <span id="organizationPhone"></span>
+                    </p>
+
+                </div>
+
+                <p id="profileError" style="color:red;"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- POST HIRING REQUIREMENT -->
+        <section id="post-job" class="institution-section" hidden>
+
+            <p class="tagline">RECRUIT LEGAL PROFESSIONALS</p>
+
+            <h1>Post a Hiring Requirement</h1>
+
+            <p class="dashboard-subtitle">
+                Enter the details of the lawyer your organization needs.
+            </p>
+
+            <div class="institution-panel">
+
+                <form id="hiringForm">
+
+                    <label>Job / Requirement Title</label>
+
+                    <input
+                        type="text"
+                        id="jobTitle"
+                        placeholder="e.g. Corporate Legal Advisor"
+                        required
+                    >
+
+                    <label>Legal Specialization</label>
+
+                    <select id="jobSpecialization" required>
+                        <option value="">Select specialization</option>
+                        <option>Family Law</option>
+                        <option>Property Law</option>
+                        <option>Consumer Law</option>
+                        <option>Employment / Labour Law</option>
+                        <option>Cybercrime</option>
+                        <option>Criminal Law</option>
+                        <option>Corporate / Commercial Law</option>
+                        <option>Other</option>
+                    </select>
+
+                    <label>Minimum Experience Required</label>
+
+                    <select id="jobExperience" required>
+                        <option value="">Select experience</option>
+                        <option>Fresher</option>
+                        <option>1–2 Years</option>
+                        <option>3–5 Years</option>
+                        <option>5–10 Years</option>
+                        <option>Above 10 Years</option>
+                    </select>
+
+                    <label>Work Location</label>
+
+                    <input
+                        type="text"
+                        id="jobLocation"
+                        placeholder="Enter city or location"
+                        required
+                    >
+
+                    <label>Budget / Salary Range</label>
+
+                    <input
+                        type="text"
+                        id="jobBudget"
+                        placeholder="e.g. ₹20,000–₹35,000 per month"
+                        required
+                    >
+
+                    <label>Type of Hiring</label>
+
+                    <select id="jobType" required>
+                        <option value="">Select hiring type</option>
+                        <option>Full-time</option>
+                        <option>Part-time</option>
+                        <option>Contract-based</option>
+                        <option>Freelance</option>
+                        <option>Consultation-based</option>
+                    </select>
+
+                    <label>Job Description</label>
+
+                    <textarea
+                        id="jobDescription"
+                        placeholder="Describe the responsibilities and requirements..."
+                        rows="5"
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="institution-action">
+                        Publish Requirement
+                    </button>
+
+                    <p id="jobMessage"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- MANAGE REQUIREMENTS -->
+        <section id="manage-jobs" class="institution-section" hidden>
+
+            <p class="tagline">YOUR HIRING ACTIVITY</p>
+
+            <h1>Manage Requirements</h1>
+
+            <div id="jobList">
+                <div class="institution-panel">
+                    <h2>Loading Requirements...</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- LAWYER APPLICATIONS -->
+        <section id="applications" class="institution-section" hidden>
+
+            <p class="tagline">CANDIDATE MANAGEMENT</p>
+
+            <h1>Lawyer Applications</h1>
+
+            <p class="dashboard-subtitle">
+                Review lawyer profiles and decide whether to accept or reject applications.
+            </p>
+
+            <div id="applicationList">
+                <div class="institution-panel">
+                    Loading applications...
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+// ==================================================
+// AUTHENTICATION
+// ==================================================
+
+const institutionToken = localStorage.getItem("institutionToken");
+
+if (!institutionToken) {
+    window.location.href = "institution-login.html";
+}
+
+
+// ==================================================
+// API HELPER
+// ==================================================
+
+const API_BASE = "http://127.0.0.1:8000/api/";
+
+async function apiRequest(endpoint, options = {}) {
+
+    const response = await fetch(API_BASE + endpoint, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Token " + institutionToken,
+            ...(options.headers || {})
+        }
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(
+            data.error ||
+            data.detail ||
+            data.message ||
+            "Something went wrong."
+        );
+    }
+
+    return data;
+}
+
+
+// ==================================================
+// HTML ESCAPING
+// ==================================================
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, function(character) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[character];
+    });
+}
+
+
+// ==================================================
+// LOGOUT
+// ==================================================
+
+function logoutInstitution() {
+
+    localStorage.removeItem("institutionToken");
+    localStorage.removeItem("institutionUserId");
+    localStorage.removeItem("institutionEmail");
+    localStorage.removeItem("institutionRole");
+
+    window.location.href = "index.html";
+}
+
+
+// ==================================================
+// DASHBOARD NAVIGATION
+// ==================================================
+
+function showInstitutionSection(sectionId) {
+
+    document.querySelectorAll(".institution-section").forEach(function(section) {
+        section.hidden = true;
+    });
+
+    document.getElementById(sectionId).hidden = false;
+
+    if (sectionId === "organization") {
+        loadInstitutionProfile();
+    }
+
+    if (sectionId === "manage-jobs") {
+        loadInstitutionData();
+    }
+
+    if (sectionId === "applications") {
+        loadInstitutionData();
+    }
+}
+
+
+// ==================================================
+// LOAD INSTITUTION PROFILE
+// ==================================================
+
+async function loadInstitutionProfile() {
+
+    const loadingMessage = document.getElementById("profileLoading");
+    const profileDetails = document.getElementById("organizationDetails");
+    const errorMessage = document.getElementById("profileError");
+
+    loadingMessage.textContent = "Loading your registered organization details...";
+    profileDetails.hidden = true;
+    errorMessage.textContent = "";
+
+    try {
+
+        const data = await apiRequest("institution/profile/");
+
+        document.getElementById("organizationName").textContent =
+            data.organization_name || "Not provided";
+
+        document.getElementById("organizationType").textContent =
+            data.institution_type || "Not provided";
+
+        document.getElementById("contactPerson").textContent =
+            data.contact_person || "Not provided";
+
+        document.getElementById("organizationEmail").textContent =
+            data.email || "Not provided";
+
+        document.getElementById("organizationPhone").textContent =
+            data.phone || "Not provided";
+
+        loadingMessage.textContent = "";
+        profileDetails.hidden = false;
+
+        if (data.organization_name) {
+            document.getElementById("welcomeHeading").textContent =
+                "Welcome, " + data.organization_name + "!";
+        }
+
+    } catch (error) {
+
+        loadingMessage.textContent = "";
+        errorMessage.textContent = "Profile loading failed: " + error.message;
+
+        console.error("Institution profile error:", error);
+    }
+}
+
+
+// ==================================================
+// POST HIRING REQUIREMENT
+// ==================================================
+
+document.getElementById("hiringForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const message = document.getElementById("jobMessage");
+
+        message.textContent = "Publishing requirement...";
+        message.style.color = "black";
+
+        const requirementData = {
+
+            title: document.getElementById("jobTitle").value.trim(),
+
+            legal_category: document.getElementById("jobSpecialization").value,
+
+            experience_range: document.getElementById("jobExperience").value,
+
+            location: document.getElementById("jobLocation").value.trim(),
+
+            budget: document.getElementById("jobBudget").value.trim(),
+
+            hiring_type: document.getElementById("jobType").value,
+
+            description: document.getElementById("jobDescription").value.trim(),
+
+            required_experience: 0
+        };
+
+        try {
+
+            await apiRequest("hiring-requirements/", {
+                method: "POST",
+                body: JSON.stringify(requirementData)
+            });
+
+            message.textContent = "Requirement published successfully!";
+            message.style.color = "green";
+
+            this.reset();
+
+            await loadInstitutionData();
+
+            showInstitutionSection("manage-jobs");
+
+        } catch (error) {
+
+            message.textContent = "Publishing failed: " + error.message;
+            message.style.color = "red";
+
+            console.error("Hiring requirement error:", error);
+        }
+    }
+);
+
+
+// ==================================================
+// STORE DASHBOARD DATA
+// ==================================================
+
+let institutionRequirements = [];
+let institutionApplications = [];
+
+
+// ==================================================
+// LOAD REQUIREMENTS AND APPLICATIONS
+// ==================================================
+
+async function loadInstitutionData() {
+
+    const jobList = document.getElementById("jobList");
+    const applicationList = document.getElementById("applicationList");
+
+    jobList.innerHTML = "<div class='institution-panel'>Loading requirements...</div>";
+
+    applicationList.innerHTML = "<div class='institution-panel'>Loading applications...</div>";
+
+    try {
+
+        const results = await Promise.all([
+            apiRequest("hiring-requirements/"),
+            apiRequest("lawyer-applications/")
+        ]);
+
+        institutionRequirements = results[0];
+        institutionApplications = results[1];
+
+        updateInstitutionStatistics();
+
+        displayHiringRequirements();
+        displayLawyerApplications();
+
+    } catch (error) {
+
+        const errorHTML = `
+            <div class="institution-panel">
+                <h2>Unable to Load Data</h2>
+                <p>${escapeHTML(error.message)}</p>
+            </div>
+        `;
+
+        jobList.innerHTML = errorHTML;
+        applicationList.innerHTML = errorHTML;
+
+        console.error("Institution dashboard loading error:", error);
+    }
+}
+
+
+// ==================================================
+// UPDATE DASHBOARD STATISTICS
+// ==================================================
+
+function updateInstitutionStatistics() {
+
+    document.getElementById("totalJobs").textContent =
+        String(institutionRequirements.length).padStart(2, "0");
+
+    document.getElementById("totalApplications").textContent =
+        String(institutionApplications.length).padStart(2, "0");
+
+    const acceptedCount = institutionApplications.filter(function(application) {
+        return application.status === "ACCEPTED";
+    }).length;
+
+    document.getElementById("shortlistedLawyers").textContent =
+        String(acceptedCount).padStart(2, "0");
+}
+
+
+// ==================================================
+// DISPLAY REQUIREMENTS WITH APPLICATION COUNTS
+// ==================================================
+
+function displayHiringRequirements() {
+
+    const jobList = document.getElementById("jobList");
+
+    if (institutionRequirements.length === 0) {
+
+        jobList.innerHTML = `
+            <div class="institution-panel empty-message">
+                <h2>No Requirements Posted Yet</h2>
+                <p>Your published hiring requirements will appear here.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    jobList.innerHTML = "";
+
+    institutionRequirements.forEach(function(requirement) {
+
+        const relatedApplications = institutionApplications.filter(function(application) {
+            return Number(application.requirement_id) === Number(requirement.id);
+        });
+
+        const jobCard = document.createElement("div");
+        jobCard.className = "institution-panel job-card";
+
+        jobCard.innerHTML = `
+
+            <h2>${escapeHTML(requirement.title)}</h2>
+
+            <p><strong>Specialization:</strong>
+                ${escapeHTML(requirement.legal_category)}
+            </p>
+
+            <p><strong>Experience:</strong>
+                ${escapeHTML(requirement.experience_range || "Not specified")}
+            </p>
+
+            <p><strong>Location:</strong>
+                ${escapeHTML(requirement.location || "Not specified")}
+            </p>
+
+            <p><strong>Budget:</strong>
+                ${escapeHTML(requirement.budget || "Not specified")}
+            </p>
+
+            <p><strong>Hiring Type:</strong>
+                ${escapeHTML(requirement.hiring_type || "Not specified")}
+            </p>
+
+            <p><strong>Description:</strong>
+                ${escapeHTML(requirement.description)}
+            </p>
+
+            <span class="job-status">
+                ${escapeHTML(requirement.status || "OPEN")}
+            </span>
+
+            <p class="job-application-count">
+                Applications Received: ${relatedApplications.length}
+            </p>
+
+            <button
+                class="institution-action"
+                onclick="showInstitutionSection('applications')">
+                View Lawyer Applications →
+            </button>
+        `;
+
+        jobList.appendChild(jobCard);
+    });
+}
+
+
+// ==================================================
+// DISPLAY LAWYER APPLICATIONS
+// ==================================================
+
+function displayLawyerApplications() {
+
+    const applicationList = document.getElementById("applicationList");
+
+    if (institutionApplications.length === 0) {
+
+        applicationList.innerHTML = `
+            <div class="institution-panel empty-message">
+                <h2>No Applications Yet</h2>
+                <p>
+                    When lawyers apply for your published requirements,
+                    their applications will appear here.
+                </p>
+            </div>
+        `;
+
+        return;
+    }
+
+    applicationList.innerHTML = "";
+
+    institutionApplications.forEach(function(application) {
+
+        const lawyer = application.lawyer || {};
+
+        const statusClass =
+            application.status === "ACCEPTED"
+                ? "status-accepted"
+                : application.status === "REJECTED"
+                    ? "status-rejected"
+                    : "";
+
+        const card = document.createElement("div");
+        card.className = "application-card";
+
+        card.innerHTML = `
+
+            <h3>${escapeHTML(lawyer.name || lawyer.username || "Lawyer")}</h3>
+
+            <p>
+                <strong>Requirement:</strong>
+                ${escapeHTML(application.requirement_title)}
+            </p>
+
+            <div class="application-details">
+
+                <p><strong>Specialization:</strong>
+                    ${escapeHTML(lawyer.specialization || "Not provided")}
+                </p>
+
+                <p><strong>Experience:</strong>
+                    ${escapeHTML(
+                        lawyer.experience !== undefined && lawyer.experience !== ""
+                            ? lawyer.experience + " years"
+                            : "Not provided"
+                    )}
+                </p>
+
+                <p><strong>Qualifications:</strong>
+                    ${escapeHTML(lawyer.qualifications || "Not provided")}
+                </p>
+
+                <p><strong>Location:</strong>
+                    ${escapeHTML(lawyer.location || "Not provided")}
+                </p>
+
+                <p><strong>Languages:</strong>
+                    ${escapeHTML(lawyer.languages || "Not provided")}
+                </p>
+
+                <p><strong>Email:</strong>
+                    ${escapeHTML(lawyer.email || "Not provided")}
+                </p>
+
+                <p><strong>Phone:</strong>
+                    ${escapeHTML(lawyer.phone || "Not provided")}
+                </p>
+
+            </div>
+
+            <h4>Lawyer's Application Message</h4>
+
+            <p>${escapeHTML(application.cover_message)}</p>
+
+            <p>
+                <strong>Applied On:</strong>
+                ${application.created_at
+                    ? escapeHTML(new Date(application.created_at).toLocaleString())
+                    : "Not available"}
+            </p>
+
+            <p>
+                <strong>Application Status:</strong>
+                <span class="application-status ${statusClass}">
+                    ${escapeHTML(application.status)}
+                </span>
+            </p>
+
+            ${
+                application.status === "PENDING"
+                    ? `
+                        <div class="application-actions">
+
+                            <button
+                                class="accept-button"
+                                onclick="updateApplicationStatus(${Number(application.id)}, 'ACCEPTED')">
+                                Accept
+                            </button>
+
+                            <button
+                                class="reject-button"
+                                onclick="updateApplicationStatus(${Number(application.id)}, 'REJECTED')">
+                                Reject
+                            </button>
+
+                        </div>
+                    `
+                    : `
+                        <p><strong>Decision:</strong>
+                            ${application.status === "ACCEPTED"
+                                ? "You accepted this lawyer's application."
+                                : "You rejected this lawyer's application."}
+                        </p>
+                    `
+            }
+
+        `;
+
+        applicationList.appendChild(card);
+    });
+}
+
+
+// ==================================================
+// ACCEPT OR REJECT APPLICATION
+// ==================================================
+
+async function updateApplicationStatus(applicationId, newStatus) {
+
+    const action = newStatus === "ACCEPTED" ? "accept" : "reject";
+
+    const confirmed = window.confirm(
+        "Are you sure you want to " + action + " this lawyer's application?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+
+        await apiRequest(
+            "lawyer-applications/" + applicationId + "/",
+            {
+                method: "PATCH",
+                body: JSON.stringify({
+                    status: newStatus
+                })
+            }
+        );
+
+        alert("Application " + action + "ed successfully.");
+
+        await loadInstitutionData();
+
+    } catch (error) {
+
+        alert("Unable to update application: " + error.message);
+
+        console.error("Application status update error:", error);
+    }
+}
+
+
+// ==================================================
+// INITIAL DASHBOARD LOAD
+// ==================================================
+
+loadInstitutionProfile();
+loadInstitutionData();
+
+</script>
+
+</body>
+</html>

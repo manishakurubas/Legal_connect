@@ -1,0 +1,21 @@
+
+
+lawyer_id,name,specialization,qualification,experience_years,location,languages,consultation_fee,rating,verification_status
+L001,Sample Lawyer 01,Consumer_Issue,LLB,5,Bengaluru,"English;Kannada",500,4.2,Not Verified
+L002,Sample Lawyer 02,Consumer_Issue,LLM,8,Mysuru,"English;Kannada",700,4.5,Not Verified
+L003,Sample Lawyer 03,Consumer_Issue,LLB,3,Bengaluru,"English;Hindi",400,4.0,Not Verified
+L004,Sample Lawyer 04,Cybercrime,LLB,6,Bengaluru,"English;Kannada",800,4.6,Not Verified
+L005,Sample Lawyer 05,Cybercrime,LLM,10,Mangaluru,"English;Kannada;Hindi",1000,4.8,Not Verified
+L006,Sample Lawyer 06,Cybercrime,LLB,4,Mysuru,"English;Hindi",600,4.1,Not Verified
+L007,Sample Lawyer 07,Employment_Issue,LLB,7,Bengaluru,"English;Kannada",700,4.5,Not Verified
+L008,Sample Lawyer 08,Employment_Issue,LLM,12,Mysuru,"English;Kannada",1200,4.9,Not Verified
+L009,Sample Lawyer 09,Employment_Issue,LLB,3,Bengaluru,"English;Hindi",500,4.0,Not Verified
+L010,Sample Lawyer 10,Property_Dispute,LLB,9,Bengaluru,"English;Kannada",900,4.7,Not Verified
+L011,Sample Lawyer 11,Property_Dispute,LLM,11,Mysuru,"English;Kannada",1100,4.8,Not Verified
+L012,Sample Lawyer 12,Property_Dispute,LLB,4,Mangaluru,"English;Hindi",600,4.1,Not Verified
+L013,Sample Lawyer 13,Family_Issue,LLB,6,Bengaluru,"English;Kannada",700,4.4,Not Verified
+L014,Sample Lawyer 14,Family_Issue,LLM,10,Mysuru,"English;Kannada;Hindi",1000,4.8,Not Verified
+L015,Sample Lawyer 15,Family_Issue,LLB,3,Bengaluru,"English;Hindi",500,4.0,Not Verified
+L016,Sample Lawyer 16,Criminal_Issue,LLB,8,Bengaluru,"English;Kannada",900,4.6,Not Verified
+L017,Sample Lawyer 17,Criminal_Issue,LLM,13,Mysuru,"English;Kannada",1300,4.9,Not Verified
+L018,Sample Lawyer 18,Criminal_Issue,LLB,5,Mangaluru,"English;Hindi",700,4.2,Not Verified

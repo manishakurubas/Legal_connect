@@ -1,0 +1,418 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Legal Connect</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ADMIN LOGIN -->
+<div id="adminLogin" class="auth-container">
+    <div class="auth-card">
+        <h1>⚖ Legal Connect</h1>
+        <h2>Administrator Login</h2>
+        <p>Sign in to manage platform verification.</p>
+
+        <form id="adminLoginForm">
+            <label for="adminEmail">Email</label>
+            <input
+                type="email"
+                id="adminEmail"
+                value="manishakurubas@gmail.com"
+                required
+            >
+
+            <label for="adminPassword">Password</label>
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Enter administrator password"
+                required
+            >
+
+            <button type="submit" class="admin-action">
+                Login
+            </button>
+        </form>
+
+        <p id="loginMessage" role="status"></p>
+    </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminApp" hidden>
+
+<header class="dashboard-header">
+    <div class="logo">⚖ Legal Connect</div>
+    <div class="user-info">
+        <span>Administrator Portal</span>
+        <a href="#" id="adminLogout">Logout</a>
+    </div>
+</header>
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <h3>ADMIN WORKSPACE</h3>
+        <button onclick="showAdminSection('overview')">Overview</button>
+        <button onclick="showAdminSection('verification')">Lawyer Verification</button>
+        <button onclick="showAdminSection('users')">User Management</button>
+        <button onclick="showAdminSection('institutions')">Institution Management</button>
+        <button onclick="showAdminSection('monitoring')">Platform Monitoring</button>
+    </aside>
+
+    <main class="admin-main">
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="admin-section">
+            <p class="tagline">PLATFORM CONTROL CENTRE</p>
+            <h1>Admin Dashboard</h1>
+            <p class="dashboard-subtitle">
+                Monitor registrations, review credentials and maintain platform trust.
+            </p>
+
+            <div class="admin-stats">
+                <div class="admin-stat">
+                    <h2 id="pendingCount">0</h2>
+                    <p>Pending Lawyer Reviews</p>
+                </div>
+                <div class="admin-stat">
+                    <h2>0</h2>
+                    <p>Registered Clients</p>
+                </div>
+                <div class="admin-stat">
+                    <h2>0</h2>
+                    <p>Registered Institutions</p>
+                </div>
+            </div>
+
+            <div class="admin-panel">
+                <h2>Platform Administration</h2>
+                <p>
+                    Review lawyer credentials before verification.
+                    Manage platform accounts and monitor activity.
+                </p>
+                <button class="admin-action"
+                    onclick="showAdminSection('verification')">
+                    Review Lawyer Applications →
+                </button>
+            </div>
+        </section>
+
+        <!-- LAWYER VERIFICATION -->
+        <section id="verification" class="admin-section" hidden>
+            <p class="tagline">TRUST AND CREDENTIAL REVIEW</p>
+            <h1>Lawyer Verification</h1>
+
+            <div class="admin-panel">
+                <h2>Verification Applications</h2>
+                <p>
+                    Review submitted enrolment information and supporting
+                    documents before approving a lawyer.
+                </p>
+
+                <button class="admin-action" id="refreshApplications">
+                    Refresh Applications
+                </button>
+
+                <p id="applicationMessage" role="status"></p>
+
+                <div id="lawyerApplications">
+                    <p>Loading lawyer applications...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- USERS -->
+        <section id="users" class="admin-section" hidden>
+            <p class="tagline">ACCOUNT ADMINISTRATION</p>
+            <h1>User Management</h1>
+
+            <div class="admin-panel">
+                <h2>Client Accounts</h2>
+                <p>
+                    Client account information will appear here after
+                    connecting the database.
+                </p>
+            </div>
+        </section>
+
+        <!-- INSTITUTIONS -->
+        <section id="institutions" class="admin-section" hidden>
+            <p class="tagline">ORGANIZATION ADMINISTRATION</p>
+            <h1>Institution Management</h1>
+
+            <div class="admin-panel">
+                <h2>Registered Institutions</h2>
+                <p>
+                    Review organization registrations and manage their
+                    access to institutional hiring features.
+                </p>
+            </div>
+        </section>
+
+        <!-- MONITORING -->
+        <section id="monitoring" class="admin-section" hidden>
+            <p class="tagline">PLATFORM ACTIVITY</p>
+            <h1>Platform Monitoring</h1>
+
+            <div class="admin-panel">
+                <h2>System Activity</h2>
+                <p>
+                    Reports, user activity and platform statistics
+                    will be displayed here after backend integration.
+                </p>
+            </div>
+        </section>
+
+    </main>
+</div>
+</div>
+
+<script>
+const API_BASE = "http://127.0.0.1:8000/api/";
+
+const loginScreen = document.getElementById("adminLogin");
+const adminApp = document.getElementById("adminApp");
+const loginForm = document.getElementById("adminLoginForm");
+const loginMessage = document.getElementById("loginMessage");
+const applicationContainer = document.getElementById("lawyerApplications");
+const applicationMessage = document.getElementById("applicationMessage");
+
+function showAdminSection(sectionId) {
+    document.querySelectorAll(".admin-section").forEach(section => {
+        section.hidden = true;
+    });
+
+    document.getElementById(sectionId).hidden = false;
+
+    if (sectionId === "verification") {
+        loadLawyerApplications();
+    }
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function showDashboard() {
+    loginScreen.hidden = true;
+    adminApp.hidden = false;
+    showAdminSection("overview");
+    loadLawyerApplications();
+}
+
+function logoutAdmin() {
+    sessionStorage.removeItem("adminToken");
+    loginScreen.hidden = false;
+    adminApp.hidden = true;
+    document.getElementById("adminPassword").value = "";
+    loginMessage.textContent = "You have been logged out.";
+}
+
+loginForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    loginMessage.textContent = "Logging in...";
+
+    try {
+        const response = await fetch(API_BASE + "login/admin/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email, password })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            loginMessage.textContent =
+                result.error || "Administrator login failed.";
+            return;
+        }
+
+        if (result.role !== "ADMIN") {
+            loginMessage.textContent = "Administrator access required.";
+            return;
+        }
+
+        sessionStorage.setItem("adminToken", result.token);
+        loginMessage.textContent = "";
+        showDashboard();
+
+    } catch (error) {
+        loginMessage.textContent =
+            "Unable to connect. Please check whether Django is running.";
+        console.error("Admin login error:", error);
+    }
+});
+
+async function loadLawyerApplications() {
+    const token = sessionStorage.getItem("adminToken");
+
+    if (!token) {
+        logoutAdmin();
+        return;
+    }
+
+    applicationContainer.innerHTML = "<p>Loading applications...</p>";
+    applicationMessage.textContent = "";
+
+    try {
+        const response = await fetch(API_BASE + "admin/lawyers/", {
+            headers: {
+                "Authorization": "Token " + token
+            }
+        });
+
+        const result = await response.json();
+
+        if (response.status === 401 || response.status === 403) {
+            logoutAdmin();
+            loginMessage.textContent =
+                "Your admin session is invalid. Please log in again.";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(result.error || "Unable to load applications.");
+        }
+
+        document.getElementById("pendingCount").textContent =
+            result.pending_count ?? 0;
+
+        renderLawyerApplications(result.applications || []);
+
+    } catch (error) {
+        applicationContainer.innerHTML =
+            "<p>Unable to load lawyer applications. Please try again.</p>";
+
+        applicationMessage.textContent = error.message;
+        console.error("Application loading error:", error);
+    }
+}
+
+function renderLawyerApplications(applications) {
+    if (applications.length === 0) {
+        applicationContainer.innerHTML =
+            "<p>No lawyer applications have been submitted yet.</p>";
+        return;
+    }
+
+    applicationContainer.innerHTML = applications.map(lawyer => {
+        const status = lawyer.verification_status;
+        const isPending = status === "PENDING";
+
+        return `
+            <div class="admin-panel" style="margin-top:20px;">
+                <h3>${escapeHTML(lawyer.name)}</h3>
+
+                <p><strong>Email:</strong> ${escapeHTML(lawyer.email)}</p>
+                <p><strong>Phone:</strong> ${escapeHTML(lawyer.phone)}</p>
+                <p><strong>Bar Council Number:</strong>
+                    ${escapeHTML(lawyer.bar_council_number)}</p>
+                <p><strong>State Bar Council:</strong>
+                    ${escapeHTML(lawyer.state_bar_council)}</p>
+                <p><strong>Qualifications:</strong>
+                    ${escapeHTML(lawyer.qualifications)}</p>
+                <p><strong>Experience:</strong>
+                    ${escapeHTML(lawyer.experience)} years</p>
+                <p><strong>Specialization:</strong>
+                    ${escapeHTML(lawyer.specialization)}</p>
+                <p><strong>Location:</strong>
+                    ${escapeHTML(lawyer.location)}</p>
+                <p><strong>Consultation Fee:</strong>
+                    ₹${escapeHTML(lawyer.consultation_fee)}</p>
+                <p><strong>Languages:</strong>
+                    ${escapeHTML(lawyer.languages)}</p>
+
+                <p><strong>Verification Status:</strong>
+                    ${escapeHTML(status)}</p>
+
+                ${isPending ? `
+                    <button class="admin-action"
+                        onclick="updateLawyerStatus(${Number(lawyer.user_id)}, 'APPROVED')">
+                        Approve
+                    </button>
+
+                    <button class="admin-action"
+                        onclick="updateLawyerStatus(${Number(lawyer.user_id)}, 'REJECTED')">
+                        Reject
+                    </button>
+                ` : ""}
+            </div>
+        `;
+    }).join("");
+}
+
+async function updateLawyerStatus(lawyerId, decision) {
+    const action = decision.toLowerCase();
+
+    if (!confirm("Are you sure you want to " + action + " this lawyer application?")) {
+        return;
+    }
+
+    const token = sessionStorage.getItem("adminToken");
+
+    applicationMessage.textContent = "Updating verification status...";
+
+    try {
+        const response = await fetch(
+            API_BASE + "admin/lawyers/" + lawyerId + "/",
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Token " + token
+                },
+                body: JSON.stringify({
+                    verification_status: decision
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Unable to update status.");
+        }
+
+        applicationMessage.textContent = result.message;
+        await loadLawyerApplications();
+
+    } catch (error) {
+        applicationMessage.textContent = error.message;
+        console.error("Verification update error:", error);
+    }
+}
+
+document.getElementById("refreshApplications")
+    .addEventListener("click", loadLawyerApplications);
+
+document.getElementById("adminLogout")
+    .addEventListener("click", function(event) {
+        event.preventDefault();
+        logoutAdmin();
+    });
+
+if (sessionStorage.getItem("adminToken")) {
+    showDashboard();
+}
+</script>
+
+</body>
+</html>

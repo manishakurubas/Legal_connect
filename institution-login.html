@@ -1,0 +1,432 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institution Portal | Legal Connect</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">⚖ Legal Connect</div>
+        <a href="index.html" class="nav-button">← Back to Home</a>
+    </header>
+
+    <main class="auth-page">
+        <section class="auth-card institution-card">
+
+            <div class="auth-symbol">🏛</div>
+            <p class="tagline">INSTITUTION PORTAL</p>
+
+            <h1 id="authTitle">Welcome Back!</h1>
+            <p id="authDescription">
+                Find and hire suitable legal professionals.
+            </p>
+
+            <div class="auth-tabs">
+                <button type="button" class="active" id="loginTab"
+                    onclick="showLogin()">Login</button>
+
+                <button type="button" id="registerTab"
+                    onclick="showRegister()">Register Institution</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm">
+
+                <label>Official Email Address</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter institution email"
+                    required
+                >
+
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter password"
+                    required
+                >
+
+                <button type="submit" class="auth-submit" id="loginButton">
+                    Login to Institution Portal →
+                </button>
+
+            </form>
+
+            <!-- REGISTRATION FORM -->
+
+            <form id="registerForm" hidden>
+
+                <label>Institution / Organization Name</label>
+                <input
+                    type="text"
+                    id="institutionName"
+                    placeholder="Enter organization name"
+                    required
+                >
+
+                <label>Institution Type</label>
+                <select id="institutionType" required>
+                    <option value="">Select institution type</option>
+                    <option value="Company">Company</option>
+                    <option value="College / University">College / University</option>
+                    <option value="Startup">Startup</option>
+                    <option value="NGO">NGO</option>
+                    <option value="Other Organization">Other Organization</option>
+                </select>
+
+                <label>Contact Person Name</label>
+                <input
+                    type="text"
+                    id="contactPerson"
+                    placeholder="Enter contact person's name"
+                    required
+                >
+
+                <label>Official Email</label>
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Enter official email"
+                    required
+                >
+
+                <label>Contact Number</label>
+                <input
+                    type="tel"
+                    id="registerPhone"
+                    placeholder="Enter contact number"
+                    required
+                >
+
+                <label>Organization Location</label>
+                <input
+                    type="text"
+                    id="institutionLocation"
+                    placeholder="City / District"
+                >
+
+                <label>Create Password</label>
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Create a password (minimum 8 characters)"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit" class="auth-submit" id="registerButton">
+                    Register Institution →
+                </button>
+
+            </form>
+
+            <p class="auth-note">
+                Registered institutions can post requirements and connect
+                with suitable legal professionals.
+            </p>
+
+            <p class="auth-message" id="authMessage"></p>
+
+        </section>
+    </main>
+
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+        const authMessage = document.getElementById("authMessage");
+
+        const API_BASE = "http://127.0.0.1:8000/api";
+
+        // ------------------------------------------
+        // SWITCH TO LOGIN
+        // ------------------------------------------
+
+        function showLogin() {
+
+            loginForm.hidden = false;
+            registerForm.hidden = true;
+
+            document.getElementById("authTitle").textContent =
+                "Welcome Back!";
+
+            document.getElementById("authDescription").textContent =
+                "Find and hire suitable legal professionals.";
+
+            document.getElementById("loginTab").classList.add("active");
+            document.getElementById("registerTab").classList.remove("active");
+
+            authMessage.textContent = "";
+            authMessage.style.color = "";
+        }
+
+        // ------------------------------------------
+        // SWITCH TO REGISTRATION
+        // ------------------------------------------
+
+        function showRegister() {
+
+            loginForm.hidden = true;
+            registerForm.hidden = false;
+
+            document.getElementById("authTitle").textContent =
+                "Register Your Institution";
+
+            document.getElementById("authDescription").textContent =
+                "Create an account to find legal professionals.";
+
+            document.getElementById("registerTab").classList.add("active");
+            document.getElementById("loginTab").classList.remove("active");
+
+            authMessage.textContent = "";
+            authMessage.style.color = "";
+        }
+
+        // ------------------------------------------
+        // INSTITUTION LOGIN
+        // ------------------------------------------
+
+        loginForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("loginEmail").value
+                .trim()
+                .toLowerCase();
+
+            const password = document.getElementById("loginPassword").value;
+
+            const loginButton = document.getElementById("loginButton");
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Logging in...";
+
+            authMessage.textContent = "";
+            authMessage.style.color = "";
+
+            try {
+
+                const response = await fetch(
+                    `${API_BASE}/login/institution/`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            email: email,
+                            password: password
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.error || "Login failed. Please check your credentials."
+                    );
+
+                }
+
+                // SAVE AUTHENTICATION DETAILS
+
+                localStorage.setItem("institutionToken", data.token);
+                localStorage.setItem("institutionUserId", data.user_id);
+                localStorage.setItem("institutionEmail", data.email);
+                localStorage.setItem("institutionRole", data.role);
+
+                authMessage.style.color = "green";
+                authMessage.textContent = "Login successful! Redirecting...";
+
+                // REDIRECT TO INSTITUTION DASHBOARD
+
+                setTimeout(function() {
+
+                    window.location.href = "institution-dashboard.html";
+
+                }, 500);
+
+            }
+
+            catch (error) {
+
+                authMessage.style.color = "red";
+                authMessage.textContent = error.message;
+
+            }
+
+            finally {
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Login to Institution Portal →";
+
+            }
+
+        });
+
+        // ------------------------------------------
+        // INSTITUTION REGISTRATION
+        // ------------------------------------------
+
+        registerForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const institutionName =
+                document.getElementById("institutionName").value.trim();
+
+            const institutionType =
+                document.getElementById("institutionType").value;
+
+            const contactPerson =
+                document.getElementById("contactPerson").value.trim();
+
+            const email =
+                document.getElementById("registerEmail").value.trim().toLowerCase();
+
+            const phone =
+                document.getElementById("registerPhone").value.trim();
+
+            const password =
+                document.getElementById("registerPassword").value;
+
+            const registerButton =
+                document.getElementById("registerButton");
+
+            registerButton.disabled = true;
+            registerButton.textContent = "Registering...";
+
+            authMessage.textContent = "";
+            authMessage.style.color = "";
+
+            try {
+
+                const response = await fetch(
+                    `${API_BASE}/register/institution/`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            full_name: contactPerson,
+
+                            email: email,
+
+                            phone: phone,
+
+                            password: password,
+
+                            institution_name: institutionName,
+
+                            contact_person: contactPerson,
+
+                            institution_type: institutionType
+
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    let errorMessage = "Registration failed.";
+
+                    if (data.email) {
+                        errorMessage = data.email[0];
+                    }
+
+                    else if (data.password) {
+                        errorMessage = data.password[0];
+                    }
+
+                    else if (data.phone) {
+                        errorMessage = data.phone[0];
+                    }
+
+                    else if (data.institution_name) {
+                        errorMessage = data.institution_name[0];
+                    }
+
+                    else if (data.contact_person) {
+                        errorMessage = data.contact_person[0];
+                    }
+
+                    else if (data.institution_type) {
+                        errorMessage = data.institution_type[0];
+                    }
+
+                    else if (data.full_name) {
+                        errorMessage = data.full_name[0];
+                    }
+
+                    else if (data.error) {
+                        errorMessage = data.error;
+                    }
+
+                    throw new Error(errorMessage);
+
+                }
+
+                authMessage.style.color = "green";
+
+                authMessage.textContent =
+                    "Institution registered successfully! You can now log in.";
+
+                // CLEAR REGISTRATION FORM
+
+                registerForm.reset();
+
+                // SWITCH TO LOGIN TAB
+
+                setTimeout(function() {
+
+                    showLogin();
+
+                    document.getElementById("loginEmail").value = email;
+
+                    authMessage.style.color = "green";
+
+                    authMessage.textContent =
+                        "Registration successful! Please log in using your credentials.";
+
+                }, 1500);
+
+            }
+
+            catch (error) {
+
+                authMessage.style.color = "red";
+                authMessage.textContent = error.message;
+
+            }
+
+            finally {
+
+                registerButton.disabled = false;
+                registerButton.textContent = "Register Institution →";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

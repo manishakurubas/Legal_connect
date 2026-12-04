@@ -1,0 +1,13 @@
+
+Django
+djangorestframework
+django-cors-headers
+python-dotenv
+Pillow
+Flask
+Flask-Cors
+pandas
+joblib
+scikit-learn
+requests
+gunicorn

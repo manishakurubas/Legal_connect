@@ -1,0 +1,1313 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lawyer Dashboard | Legal Connect</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .enquiry-card,
+        .institution-opportunity-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .enquiry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .enquiry-header h3,
+        .institution-opportunity-card h3 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .enquiry-category {
+            display: inline-block;
+            margin-top: 8px;
+            background: #f0f0ff;
+            color: #4b46a5;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .enquiry-status {
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-accepted {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .enquiry-concern {
+            background: #f8f9fa;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .enquiry-meta {
+            color: #666;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        /* CLIENT CONTACT DETAILS */
+
+        .client-contact-box {
+            background: #f5f6ff;
+            border: 1px solid #e1e2f5;
+            border-radius: 10px;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .client-contact-box h4 {
+            margin: 0 0 14px;
+            color: #39357f;
+            font-size: 16px;
+        }
+
+        .client-contact-box p {
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+            font-size: 14px;
+        }
+
+        .client-contact-box a {
+            color: #4b46a5;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .client-contact-box a:hover {
+            text-decoration: underline;
+        }
+
+        .enquiry-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .enquiry-actions button {
+            padding: 11px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .accept-button {
+            background: #198754;
+            color: white;
+        }
+
+        .accept-button:hover {
+            background: #146c43;
+        }
+
+        .reject-button {
+            background: #dc3545;
+            color: white;
+        }
+
+        .reject-button:hover {
+            background: #bb2d3b;
+        }
+
+        .enquiry-actions button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .enquiry-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .loading-message {
+            color: #666;
+            padding: 20px 0;
+        }
+
+        .empty-enquiries {
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .empty-enquiries h2 {
+            margin-bottom: 12px;
+        }
+
+        .empty-enquiries p {
+            color: #666;
+        }
+
+        .request-count {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* INSTITUTIONAL OPPORTUNITIES */
+
+        .opportunity-list {
+            margin-top: 22px;
+        }
+
+        .institution-opportunity-card {
+            padding: 22px;
+        }
+
+        .institution-opportunity-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .opportunity-institution {
+            color: #4b46a5;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .opportunity-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        .opportunity-detail {
+            background: #f8f9fa;
+            padding: 11px 13px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .opportunity-description {
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin-top: 12px;
+        }
+
+        .opportunity-open-status {
+            display: inline-block;
+            background: #d4edda;
+            color: #155724;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .opportunity-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .opportunity-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .opportunity-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .opportunity-loading {
+            color: #666;
+            padding: 20px 0;
+        }
+
+        /* LAWYER APPLICATION FORM */
+
+        .application-form {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .application-form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .application-form textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font: inherit;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        .apply-button {
+            margin-top: 12px;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #4b46a5;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .apply-button:hover {
+            background: #39357f;
+        }
+
+        .apply-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .application-status {
+            margin-top: 18px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            background: #f0f0ff;
+            color: #39357f;
+            font-weight: 600;
+        }
+
+        .application-feedback {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .enquiry-card,
+            .institution-opportunity-card {
+                padding: 18px;
+            }
+
+            .enquiry-actions button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="dashboard-header">
+    <div class="logo">⚖ Legal Connect</div>
+
+    <div class="user-info">
+        <span>Lawyer Portal</span>
+        <a href="index.html" onclick="logoutLawyer()">Logout</a>
+    </div>
+</header>
+
+<div class="lawyer-layout">
+
+    <aside class="lawyer-sidebar">
+        <h3>LAWYER WORKSPACE</h3>
+
+        <button onclick="showSection('overview')">Overview</button>
+        <button onclick="showSection('profile')">My Profile</button>
+        <button onclick="showSection('enquiries')">Client Enquiries</button>
+        <button onclick="showSection('opportunities')">Institutional Opportunities</button>
+    </aside>
+
+    <main class="lawyer-main">
+
+        <!-- OVERVIEW -->
+
+        <section id="overview" class="lawyer-section">
+
+            <p class="tagline">LAWYER DASHBOARD</p>
+
+            <h1 id="welcomeHeading">Welcome to Your Workspace</h1>
+
+            <p class="dashboard-subtitle">
+                Manage your legal profile and discover professional opportunities.
+            </p>
+
+            <div class="lawyer-stats">
+
+                <div class="lawyer-stat">
+                    <h2>01</h2>
+                    <p>Profile Status</p>
+                    <span id="overviewVerification">Loading...</span>
+                </div>
+
+                <div class="lawyer-stat">
+                    <h2 id="totalEnquiries">00</h2>
+                    <p>Client Enquiries</p>
+                    <span>Received Requests</span>
+                </div>
+
+                <div class="lawyer-stat">
+                    <h2 id="pendingEnquiries">00</h2>
+                    <p>Pending Requests</p>
+                    <span>Awaiting Response</span>
+                </div>
+
+            </div>
+
+            <div class="lawyer-info-panel">
+
+                <h2>Getting Started</h2>
+
+                <p>
+                    View your professional profile, check your verification
+                    status and manage consultation requests from clients.
+                </p>
+
+                <button class="dashboard-action" onclick="showSection('profile')">
+                    View My Profile →
+                </button>
+
+                <button class="dashboard-action" onclick="showSection('enquiries')">
+                    View Client Enquiries →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE -->
+
+        <section id="profile" class="lawyer-section" hidden>
+
+            <p class="tagline">PROFESSIONAL DETAILS</p>
+
+            <h1>My Lawyer Profile</h1>
+
+            <div class="lawyer-info-panel">
+
+                <p><strong>Name:</strong> <span id="lawyerName">Loading...</span></p>
+                <p><strong>Email:</strong> <span id="lawyerEmail">Loading...</span></p>
+                <p><strong>Phone:</strong> <span id="lawyerPhone">Loading...</span></p>
+                <p><strong>Qualification:</strong> <span id="lawyerQualification">Loading...</span></p>
+                <p><strong>Specialization:</strong> <span id="lawyerSpecialization">Loading...</span></p>
+                <p><strong>Experience:</strong> <span id="lawyerExperience">Loading...</span></p>
+                <p><strong>Location:</strong> <span id="lawyerLocation">Loading...</span></p>
+                <p><strong>Languages:</strong> <span id="lawyerLanguages">Loading...</span></p>
+                <p><strong>Consultation Fee:</strong> ₹<span id="lawyerFee">Loading...</span></p>
+                <p><strong>Bar Council Number:</strong> <span id="lawyerBarNumber">Loading...</span></p>
+                <p><strong>State Bar Council:</strong> <span id="lawyerBarState">Loading...</span></p>
+
+                <p>
+                    <strong>Verification:</strong>
+                    <span id="lawyerVerification" class="pending-status">Loading...</span>
+                </p>
+
+                <p class="dashboard-subtitle">
+                    These details are retrieved from your registered Legal Connect account.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CLIENT ENQUIRIES -->
+
+        <section id="enquiries" class="lawyer-section" hidden>
+
+            <p class="tagline">CLIENT CONNECTIONS</p>
+
+            <h1>Client Enquiries</h1>
+
+            <p class="dashboard-subtitle">
+                Review consultation requests submitted by clients
+                and decide whether to accept or reject them.
+            </p>
+
+            <div id="enquiryMessage"></div>
+
+            <div class="lawyer-info-panel">
+                <div id="enquiryContainer">
+                    <p class="loading-message">Loading consultation requests...</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- INSTITUTIONAL OPPORTUNITIES -->
+
+        <section id="opportunities" class="lawyer-section" hidden>
+
+            <p class="tagline">CAREER OPPORTUNITIES</p>
+
+            <h1>Institutional Hiring</h1>
+
+            <div class="lawyer-info-panel">
+
+                <h2>Explore Opportunities</h2>
+
+                <p>
+                    View hiring requirements posted by companies,
+                    colleges, startups and other institutions.
+                </p>
+
+                <p class="dashboard-subtitle">
+                    Browse open hiring requirements published by institutions.
+                    You can apply directly by submitting a short message.
+                </p>
+
+                <div id="opportunityMessage" aria-live="polite"></div>
+
+                <div id="opportunityContainer" class="opportunity-list">
+                    <p class="opportunity-loading">
+                        Institutional opportunities will load when you open this section.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+// ============================================
+// CONFIGURATION
+// ============================================
+
+const API_BASE_URL = "http://127.0.0.1:8000/api/";
+
+
+// ============================================
+// AUTHENTICATION
+// ============================================
+
+const lawyerToken = sessionStorage.getItem("lawyerToken");
+
+if (!lawyerToken) {
+    alert("Please login to access your lawyer dashboard.");
+    window.location.href = "lawyer-login.html";
+}
+
+
+// ============================================
+// SECTION NAVIGATION
+// ============================================
+
+function showSection(sectionId) {
+
+    const sections = document.querySelectorAll(".lawyer-section");
+
+    sections.forEach(function(section) {
+        section.hidden = true;
+    });
+
+    document.getElementById(sectionId).hidden = false;
+
+    if (sectionId === "enquiries") {
+        loadConsultationRequests();
+    }
+
+    if (sectionId === "opportunities") {
+        loadInstitutionalRequirements();
+    }
+}
+
+
+// ============================================
+// LOGOUT
+// ============================================
+
+function logoutLawyer() {
+
+    sessionStorage.removeItem("lawyerToken");
+    sessionStorage.removeItem("lawyerUserId");
+    sessionStorage.removeItem("lawyerEmail");
+    sessionStorage.removeItem("lawyerVerificationStatus");
+
+}
+
+
+// ============================================
+// LOAD LAWYER PROFILE
+// ============================================
+
+async function loadLawyerProfile() {
+
+    const token = sessionStorage.getItem("lawyerToken");
+
+    if (!token) {
+        window.location.href = "lawyer-login.html";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            API_BASE_URL + "lawyer/profile/",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": "Token " + token,
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || data.error || "Unable to load profile.");
+        }
+
+        document.getElementById("welcomeHeading").textContent =
+            "Welcome, " + (data.name || "Lawyer");
+
+        document.getElementById("lawyerName").textContent = data.name || "Not available";
+        document.getElementById("lawyerEmail").textContent = data.email || "Not available";
+        document.getElementById("lawyerPhone").textContent = data.phone || "Not available";
+        document.getElementById("lawyerQualification").textContent = data.qualifications || "Not available";
+        document.getElementById("lawyerSpecialization").textContent = data.specialization || "Not available";
+        document.getElementById("lawyerExperience").textContent =
+            (data.experience ?? "Not available") + " year(s)";
+        document.getElementById("lawyerLocation").textContent = data.location || "Not available";
+        document.getElementById("lawyerLanguages").textContent = data.languages || "Not available";
+        document.getElementById("lawyerFee").textContent = data.consultation_fee || "Not available";
+        document.getElementById("lawyerBarNumber").textContent = data.bar_council_number || "Not available";
+        document.getElementById("lawyerBarState").textContent = data.state_bar_council || "Not available";
+
+        const verification = data.verification_status;
+
+        document.getElementById("lawyerVerification").textContent =
+            verification || "Not available";
+
+        document.getElementById("overviewVerification").textContent =
+            verification === "APPROVED" ? "Verified" :
+            verification === "REJECTED" ? "Rejected" :
+            "Pending Verification";
+
+        sessionStorage.setItem("lawyerVerificationStatus", verification);
+
+    }
+
+    catch (error) {
+
+        console.error("Profile loading error:", error);
+
+        document.getElementById("welcomeHeading").textContent =
+            "Welcome to Your Workspace";
+
+        alert("Unable to load your profile. Please check your connection.");
+
+    }
+
+}
+
+
+// ============================================
+// LOAD CONSULTATION REQUESTS
+// ============================================
+
+async function loadConsultationRequests() {
+
+    const token = sessionStorage.getItem("lawyerToken");
+
+    const container = document.getElementById("enquiryContainer");
+
+    container.innerHTML = `
+        <p class="loading-message">Loading consultation requests...</p>
+    `;
+
+    try {
+
+        const response = await fetch(
+            API_BASE_URL + "consultation-requests/",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": "Token " + token,
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || data.error || "Unable to load consultation requests."
+            );
+        }
+
+        displayConsultationRequests(data);
+
+    }
+
+    catch (error) {
+
+        console.error("Consultation request error:", error);
+
+        container.innerHTML = `
+            <div class="enquiry-message error-message">
+                Unable to load client enquiries.
+                <br><br>
+                ${escapeHTML(error.message)}
+            </div>
+        `;
+
+    }
+
+}
+
+
+// ============================================
+// DISPLAY CONSULTATION REQUESTS
+// ============================================
+
+function displayConsultationRequests(requests) {
+
+    const container = document.getElementById("enquiryContainer");
+
+    if (!requests || requests.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty-enquiries">
+                <h2>No Enquiries Yet</h2>
+                <p>
+                    When clients find your profile and send
+                    consultation requests, their enquiries will appear here.
+                </p>
+            </div>
+        `;
+
+        document.getElementById("totalEnquiries").textContent = "00";
+        document.getElementById("pendingEnquiries").textContent = "00";
+
+        return;
+
+    }
+
+    const totalRequests = requests.length;
+
+    const pendingRequests = requests.filter(function(request) {
+        return request.status === "PENDING";
+    }).length;
+
+    document.getElementById("totalEnquiries").textContent =
+        String(totalRequests).padStart(2, "0");
+
+    document.getElementById("pendingEnquiries").textContent =
+        String(pendingRequests).padStart(2, "0");
+
+    requests.sort(function(a, b) {
+        return new Date(b.created_at) - new Date(a.created_at);
+    });
+
+    container.innerHTML = requests.map(function(request) {
+
+        const requestStatus = request.status || "PENDING";
+
+        const statusClass =
+            requestStatus === "ACCEPTED" ? "status-accepted" :
+            requestStatus === "REJECTED" ? "status-rejected" :
+            "status-pending";
+
+        const formattedDate = request.created_at
+            ? new Date(request.created_at).toLocaleString()
+            : "Date not available";
+
+        const clientName = request.client_name || "Name not available";
+        const clientEmail = request.client_email || "";
+        const clientPhone = request.client_phone || "";
+
+        return `
+            <div class="enquiry-card">
+
+                <div class="enquiry-header">
+
+                    <div>
+                        <h3>Consultation Request #${escapeHTML(String(request.id))}</h3>
+
+                        <span class="enquiry-category">
+                            ${escapeHTML(
+                                request.predicted_category || "Category not available"
+                            )}
+                        </span>
+                    </div>
+
+                    <span class="enquiry-status ${statusClass}">
+                        ${escapeHTML(requestStatus)}
+                    </span>
+
+                </div>
+
+                <div class="client-contact-box">
+
+                    <h4>Client Contact Details</h4>
+
+                    <p>
+                        <strong>Client Name:</strong>
+                        ${escapeHTML(clientName)}
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        ${
+                            clientEmail
+                            ? `<a href="mailto:${escapeHTML(clientEmail)}">
+                                ${escapeHTML(clientEmail)}
+                               </a>`
+                            : "Not available"
+                        }
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong>
+                        ${
+                            clientPhone
+                            ? `<a href="tel:${escapeHTML(clientPhone)}">
+                                ${escapeHTML(clientPhone)}
+                               </a>`
+                            : "Not available"
+                        }
+                    </p>
+
+                </div>
+
+                <p><strong>Legal Concern:</strong></p>
+
+                <div class="enquiry-concern">
+                    ${escapeHTML(
+                        request.legal_concern || "No concern provided."
+                    )}
+                </div>
+
+                <p class="enquiry-meta">
+                    <strong>Submitted:</strong>
+                    ${escapeHTML(formattedDate)}
+                </p>
+
+                ${
+                    requestStatus === "PENDING"
+                    ? `
+                        <div class="enquiry-actions">
+
+                            <button
+                                class="accept-button"
+                                onclick="updateRequestStatus(${Number(request.id)}, 'ACCEPTED')">
+                                Accept Request
+                            </button>
+
+                            <button
+                                class="reject-button"
+                                onclick="updateRequestStatus(${Number(request.id)}, 'REJECTED')">
+                                Reject Request
+                            </button>
+
+                        </div>
+                    `
+                    : `
+                        <p class="enquiry-meta">
+                            This request has already been processed.
+                        </p>
+                    `
+                }
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+
+// ============================================
+// ACCEPT OR REJECT CONSULTATION REQUEST
+// ============================================
+
+async function updateRequestStatus(requestId, newStatus) {
+
+    const token = sessionStorage.getItem("lawyerToken");
+
+    const confirmation = confirm(
+        "Are you sure you want to " +
+        newStatus.toLowerCase() +
+        " this consultation request?"
+    );
+
+    if (!confirmation) {
+        return;
+    }
+
+    const messageContainer = document.getElementById("enquiryMessage");
+
+    messageContainer.innerHTML = "";
+
+    try {
+
+        const response = await fetch(
+            API_BASE_URL + "consultation-requests/" + requestId + "/",
+            {
+                method: "PATCH",
+                headers: {
+                    "Authorization": "Token " + token,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    status: newStatus
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || data.error || "Unable to update request status."
+            );
+        }
+
+        messageContainer.innerHTML = `
+            <div class="enquiry-message success-message">
+                Consultation request successfully ${newStatus.toLowerCase()}.
+            </div>
+        `;
+
+        await loadConsultationRequests();
+
+    }
+
+    catch (error) {
+
+        console.error("Status update error:", error);
+
+        messageContainer.innerHTML = `
+            <div class="enquiry-message error-message">
+                ${escapeHTML(error.message)}
+            </div>
+        `;
+
+    }
+
+}
+
+
+// ============================================
+// LOAD INSTITUTIONAL REQUIREMENTS AND APPLICATIONS
+// ============================================
+
+async function loadInstitutionalRequirements() {
+
+    const token = sessionStorage.getItem("lawyerToken");
+
+    const container = document.getElementById("opportunityContainer");
+    const messageContainer = document.getElementById("opportunityMessage");
+
+    container.innerHTML = `
+        <p class="opportunity-loading">
+            Loading institutional opportunities...
+        </p>
+    `;
+
+    messageContainer.innerHTML = "";
+
+    try {
+
+        const headers = {
+            "Authorization": "Token " + token,
+            "Content-Type": "application/json"
+        };
+
+        const [requirementsResponse, applicationsResponse] =
+            await Promise.all([
+
+                fetch(API_BASE_URL + "hiring-requirements/", {
+                    method: "GET",
+                    headers: headers
+                }),
+
+                fetch(API_BASE_URL + "lawyer-applications/", {
+                    method: "GET",
+                    headers: headers
+                })
+
+            ]);
+
+        const requirementsData = await requirementsResponse.json();
+        const applicationsData = await applicationsResponse.json();
+
+        if (!requirementsResponse.ok) {
+            throw new Error(
+                requirementsData.detail ||
+                requirementsData.error ||
+                "Unable to load institutional requirements."
+            );
+        }
+
+        if (!applicationsResponse.ok) {
+            throw new Error(
+                applicationsData.detail ||
+                applicationsData.error ||
+                "Unable to load your applications."
+            );
+        }
+
+        displayInstitutionalRequirements(
+            requirementsData,
+            applicationsData
+        );
+
+    }
+
+    catch (error) {
+
+        console.error("Institutional opportunities error:", error);
+
+        container.innerHTML = `
+            <div class="opportunity-message opportunity-error">
+                Unable to load institutional opportunities.
+                <br><br>
+                ${escapeHTML(error.message)}
+            </div>
+        `;
+
+    }
+
+}
+
+
+// ============================================
+// DISPLAY INSTITUTIONAL REQUIREMENTS
+// ============================================
+
+function displayInstitutionalRequirements(requirements, applications) {
+
+    const container = document.getElementById("opportunityContainer");
+
+    if (!Array.isArray(requirements) || requirements.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty-enquiries">
+                <h2>No Open Opportunities</h2>
+                <p>
+                    There are currently no open institutional
+                    hiring requirements. Please check again later.
+                </p>
+            </div>
+        `;
+
+        return;
+
+    }
+
+    const applicationList = Array.isArray(applications)
+        ? applications
+        : [];
+
+    requirements.sort(function(a, b) {
+        return new Date(b.created_at) - new Date(a.created_at);
+    });
+
+    container.innerHTML = requirements.map(function(requirement) {
+
+        const formattedDate = requirement.created_at
+            ? new Date(requirement.created_at).toLocaleDateString()
+            : "Not available";
+
+        const existingApplication = applicationList.find(function(application) {
+            return String(
+                application.requirement_id ?? application.requirement
+            ) === String(requirement.id);
+        });
+
+        let applicationSection = "";
+
+        if (existingApplication) {
+
+            const applicationStatus = existingApplication.status || "PENDING";
+
+            applicationSection = `
+                <div class="application-status">
+                    You have already applied.
+                    <br>
+                    Application Status: ${escapeHTML(applicationStatus)}
+                </div>
+            `;
+
+        } else {
+
+            applicationSection = `
+                <div class="application-form">
+
+                    <label for="coverMessage-${Number(requirement.id)}">
+                        Write a short message to the institution:
+                    </label>
+
+                    <textarea
+                        id="coverMessage-${Number(requirement.id)}"
+                        placeholder="Introduce yourself and explain why you are suitable for this opportunity."
+                    ></textarea>
+
+                    <button
+                        type="button"
+                        class="apply-button"
+                        id="applyButton-${Number(requirement.id)}"
+                        onclick="submitInstitutionalApplication(${Number(requirement.id)})">
+                        Apply Now
+                    </button>
+
+                    <div
+                        id="applicationFeedback-${Number(requirement.id)}"
+                        class="application-feedback"
+                        aria-live="polite">
+                    </div>
+
+                </div>
+            `;
+
+        }
+
+        return `
+            <div class="institution-opportunity-card">
+
+                <div class="enquiry-header">
+
+                    <div>
+                        <h3>
+                            ${escapeHTML(requirement.title || "Untitled Requirement")}
+                        </h3>
+
+                        <p class="opportunity-institution">
+                            Posted by:
+                            ${escapeHTML(requirement.institution_name || "Institution")}
+                        </p>
+                    </div>
+
+                    <span class="opportunity-open-status">
+                        ${escapeHTML(requirement.status || "OPEN")}
+                    </span>
+
+                </div>
+
+                <span class="enquiry-category">
+                    ${escapeHTML(
+                        requirement.legal_category || "Category not specified"
+                    )}
+                </span>
+
+                <div class="opportunity-details">
+
+                    <div class="opportunity-detail">
+                        <strong>Experience:</strong><br>
+                        ${escapeHTML(
+                            requirement.experience_range ||
+                            (
+                                requirement.required_experience !== undefined
+                                ? requirement.required_experience + " year(s)"
+                                : "Not specified"
+                            )
+                        )}
+                    </div>
+
+                    <div class="opportunity-detail">
+                        <strong>Location:</strong><br>
+                        ${escapeHTML(requirement.location || "Not specified")}
+                    </div>
+
+                    <div class="opportunity-detail">
+                        <strong>Budget:</strong><br>
+                        ${escapeHTML(requirement.budget || "Not specified")}
+                    </div>
+
+                    <div class="opportunity-detail">
+                        <strong>Hiring Type:</strong><br>
+                        ${escapeHTML(requirement.hiring_type || "Not specified")}
+                    </div>
+
+                </div>
+
+                <p><strong>Requirement Description:</strong></p>
+
+                <div class="opportunity-description">
+                    ${escapeHTML(
+                        requirement.description || "No description provided."
+                    )}
+                </div>
+
+                <p class="enquiry-meta">
+                    <strong>Posted on:</strong>
+                    ${escapeHTML(formattedDate)}
+                </p>
+
+                ${applicationSection}
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+
+// ============================================
+// APPLY FOR INSTITUTIONAL OPPORTUNITY
+// ============================================
+
+async function submitInstitutionalApplication(requirementId) {
+
+    const token = sessionStorage.getItem("lawyerToken");
+
+    const textarea = document.getElementById("coverMessage-" + requirementId);
+    const button = document.getElementById("applyButton-" + requirementId);
+    const feedback = document.getElementById("applicationFeedback-" + requirementId);
+
+    const coverMessage = textarea.value.trim();
+
+    feedback.textContent = "";
+    feedback.className = "application-feedback";
+
+    if (!coverMessage) {
+
+        feedback.textContent = "Please write a short message before applying.";
+        feedback.style.color = "#dc3545";
+        textarea.focus();
+
+        return;
+
+    }
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+
+        const response = await fetch(
+            API_BASE_URL + "lawyer-applications/",
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": "Token " + token,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    requirement_id: requirementId,
+                    cover_message: coverMessage
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || data.error || "Unable to submit your application."
+            );
+        }
+
+        await loadInstitutionalRequirements();
+
+        document.getElementById("opportunityMessage").innerHTML = `
+            <div class="opportunity-message opportunity-success">
+                Your application has been submitted successfully!
+            </div>
+        `;
+
+    }
+
+    catch (error) {
+
+        console.error("Application submission error:", error);
+
+        feedback.textContent = error.message;
+        feedback.style.color = "#dc3545";
+
+        button.disabled = false;
+        button.textContent = "Apply Now";
+
+    }
+
+}
+
+
+// ============================================
+// SECURITY: ESCAPE HTML
+// ============================================
+
+function escapeHTML(value) {
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+// ============================================
+// INITIALIZE DASHBOARD
+// ============================================
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    loadLawyerProfile();
+
+    loadConsultationRequests();
+
+});
+
+</script>
+
+</body>
+</html>

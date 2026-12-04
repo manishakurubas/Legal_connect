@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Portal | Legal Connect</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">⚖ Legal Connect</div>
+    <a href="index.html" class="nav-button">← Back to Home</a>
+</header>
+
+<main class="auth-page">
+<section class="auth-card">
+
+    <div class="auth-symbol">👤</div>
+
+    <p class="tagline">CLIENT PORTAL</p>
+
+    <h1 id="authTitle">Welcome Back!</h1>
+
+    <p id="authDescription">
+        Sign in to access legal assistance and find lawyers.
+    </p>
+
+    <div class="auth-tabs">
+
+        <button type="button"
+                class="active"
+                id="loginTab"
+                onclick="showLogin()">
+            Login
+        </button>
+
+        <button type="button"
+                id="registerTab"
+                onclick="showRegister()">
+            Create Account
+        </button>
+
+    </div>
+
+    <!-- LOGIN FORM -->
+
+    <form id="loginForm">
+
+        <label>Email Address</label>
+
+        <input
+            type="email"
+            id="loginEmail"
+            placeholder="Enter your email"
+            required
+        >
+
+        <label>Password</label>
+
+        <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter your password"
+            required
+        >
+
+        <button
+            type="submit"
+            class="auth-submit"
+            id="loginButton">
+
+            Login to Client Portal →
+
+        </button>
+
+    </form>
+
+
+    <!-- REGISTRATION FORM -->
+
+    <form id="registerForm" hidden>
+
+        <label>Full Name</label>
+
+        <input
+            type="text"
+            id="registerName"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <label>Email Address</label>
+
+        <input
+            type="email"
+            id="registerEmail"
+            placeholder="Enter your email"
+            required
+        >
+
+        <label>Phone Number</label>
+
+        <input
+            type="tel"
+            id="registerPhone"
+            placeholder="Enter your phone number"
+            required
+        >
+
+        <label>Create Password</label>
+
+        <input
+            type="password"
+            id="registerPassword"
+            placeholder="Minimum 8 characters"
+            minlength="8"
+            required
+        >
+
+        <button
+            type="submit"
+            class="auth-submit"
+            id="registerButton">
+
+            Create Client Account →
+
+        </button>
+
+    </form>
+
+
+    <p class="auth-note">
+        Your legal concerns and personal information should remain private.
+    </p>
+
+    <p class="auth-message" id="authMessage"></p>
+
+</section>
+</main>
+
+
+<script>
+
+const API_URL = "http://127.0.0.1:8000/api/";
+
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const authMessage = document.getElementById("authMessage");
+
+
+// --------------------------------------------------
+// SHOW LOGIN FORM
+// --------------------------------------------------
+
+function showLogin() {
+
+    loginForm.hidden = false;
+    registerForm.hidden = true;
+
+    document.getElementById("authTitle").textContent =
+        "Welcome Back!";
+
+    document.getElementById("authDescription").textContent =
+        "Sign in to access legal assistance and find lawyers.";
+
+    document.getElementById("loginTab").classList.add("active");
+
+    document.getElementById("registerTab").classList.remove("active");
+
+    authMessage.textContent = "";
+}
+
+
+// --------------------------------------------------
+// SHOW REGISTRATION FORM
+// --------------------------------------------------
+
+function showRegister() {
+
+    loginForm.hidden = true;
+    registerForm.hidden = false;
+
+    document.getElementById("authTitle").textContent =
+        "Create Account";
+
+    document.getElementById("authDescription").textContent =
+        "Join Legal Connect to access legal support.";
+
+    document.getElementById("registerTab").classList.add("active");
+
+    document.getElementById("loginTab").classList.remove("active");
+
+    authMessage.textContent = "";
+}
+
+
+// --------------------------------------------------
+// CLIENT REGISTRATION
+// --------------------------------------------------
+
+registerForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const button = document.getElementById("registerButton");
+
+    const registrationData = {
+
+        full_name: document.getElementById("registerName").value.trim(),
+
+        email: document.getElementById("registerEmail").value.trim(),
+
+        phone: document.getElementById("registerPhone").value.trim(),
+
+        password: document.getElementById("registerPassword").value
+
+    };
+
+    button.disabled = true;
+
+    button.textContent = "Creating Account...";
+
+    authMessage.textContent = "";
+
+    try {
+
+        const response = await fetch(API_URL + "register/client/", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(registrationData)
+
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+
+            registerForm.reset();
+
+            document.getElementById("loginEmail").value =
+                registrationData.email;
+
+            showLogin();
+
+            authMessage.textContent =
+                "Account created successfully! Please log in.";
+
+            authMessage.style.color = "green";
+
+        } else {
+
+            const errors = Object.values(data)
+                .flat()
+                .join(" ");
+
+            authMessage.textContent =
+                errors || "Registration failed.";
+
+            authMessage.style.color = "red";
+
+        }
+
+    } catch (error) {
+
+        authMessage.textContent =
+            "Unable to connect to the server. Check Django.";
+
+        authMessage.style.color = "red";
+
+    }
+
+    button.disabled = false;
+
+    button.textContent = "Create Client Account →";
+
+});
+
+
+// --------------------------------------------------
+// CLIENT LOGIN
+// --------------------------------------------------
+
+loginForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const button = document.getElementById("loginButton");
+
+    const loginData = {
+
+        email: document.getElementById("loginEmail").value.trim(),
+
+        password: document.getElementById("loginPassword").value
+
+    };
+
+    button.disabled = true;
+
+    button.textContent = "Logging in...";
+
+    authMessage.textContent = "";
+
+    try {
+
+        const response = await fetch(API_URL + "login/client/", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(loginData)
+
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+
+            // Save authentication information
+
+            sessionStorage.setItem(
+                "legalConnectToken",
+                data.token
+            );
+
+            sessionStorage.setItem(
+                "legalConnectUserId",
+                data.user_id
+            );
+
+            sessionStorage.setItem(
+                "legalConnectRole",
+                data.role
+            );
+
+            sessionStorage.setItem(
+                "legalConnectEmail",
+                data.email
+            );
+
+            authMessage.textContent =
+                "Login successful! Redirecting...";
+
+            authMessage.style.color = "green";
+
+            // Redirect to Client Dashboard
+
+            window.location.href = "client-dashboard.html";
+
+        } else {
+
+            authMessage.textContent =
+                data.error || "Login failed. Check your credentials.";
+
+            authMessage.style.color = "red";
+
+        }
+
+    } catch (error) {
+
+        authMessage.textContent =
+            "Unable to connect to the server. Check Django.";
+
+        authMessage.style.color = "red";
+
+    }
+
+    button.disabled = false;
+
+    button.textContent = "Login to Client Portal →";
+
+});
+
+</script>
+
+</body>
+</html>
