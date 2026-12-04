@@ -11,3 +11,5 @@ joblib
 scikit-learn
 requests
 gunicorn
+dj-database-url
+psycopg[binary]
